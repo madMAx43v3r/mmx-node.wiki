@@ -1,4 +1,3 @@
-# OpenCL
 Using OpenCL is an optional feature for farming mmx. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even a CPU integrated iGPU) can increase both performance and power efficiency.
 
 ## OpenCL for Intel iGPUs
