@@ -103,7 +103,7 @@ mmx wallet send_from -a 10 -s mmx1t3x52rh3wt3h5vllhfsj24gpudmn5zud7j7dkf0p52ux8h
 ```
 Make sure to replace the source `-s` with your contract address and target `-t` with your destination address.
 
-After withdrawing the balance you should see the reward being sent your `reward_addr` within the same transaction:
+After withdrawing the balance you should see the reward being sent to your `reward_addr` within the same transaction:
 ```
 [9759] RECEIVE + 0.33 MMT (330000) -> mmx1nn8u9etvnghq7x8atj2y55he76z9yvxalc9t3nx8ym0xqr4yuzvsdf8jp8
 [9759] RECEIVE + 10 MMX (10000000) -> mmx1nn8u9etvnghq7x8atj2y55he76z9yvxalc9t3nx8ym0xqr4yuzvsdf8jp8
