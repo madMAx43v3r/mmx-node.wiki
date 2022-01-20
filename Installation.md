@@ -1,24 +1,24 @@
 ## Installation
 
-Windows binaries: https://github.com/stotiks/mmx-node/releases/tag/v0.0.1
+Windows binaries: https://github.com/stotiks/mmx-node/releases
 
 Note: OpenCL packages are optional, ie. `ocl-icd-opencl-dev`, etc.
 
 Ubuntu Linux:
 ```
 sudo apt update
-sudo apt install git cmake build-essential libsecp256k1-dev libsodium-dev zlib1g-dev ocl-icd-opencl-dev clinfo screen
+sudo apt install git cmake build-essential libsecp256k1-dev librocksdb-dev libsodium-dev zlib1g-dev ocl-icd-opencl-dev clinfo screen
 ```
 
 Arch Linux:
 ```
 sudo pacman -Syu
-sudo pacman -S base-devel git cmake zlib libsecp256k1 libsodium opencl-headers ocl-icd clinfo screen
+sudo pacman -S base-devel git cmake zlib libsecp256k1 rocksdb libsodium opencl-headers ocl-icd clinfo screen
 ```
 
 Fedora Linux:
 ```
-yum install git cmake clinfo gcc libsecp256k1-devel libsodium ocl-icd-devel opencl-headers opencl-utils ghc-zlib
+yum install git cmake clinfo gcc libsecp256k1-devel rocksdb rocksdb-devel libsodium ocl-icd-devel opencl-headers opencl-utils ghc-zlib
 ```
 
 OpenCL provides faster and more efficient VDF verification using an integrated or dedicated GPU.
