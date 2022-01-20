@@ -1,14 +1,10 @@
-## Setup
-
-First finish the installation step below.
-
 To continue enter the CLI environment:
 ```
 cd mmx-node
 source ./activate.sh
 ```
 
-### Creating a Wallet
+## Creating a Wallet
 
 ```
 mmx wallet create [-f filename]
