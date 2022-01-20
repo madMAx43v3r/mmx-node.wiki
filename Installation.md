@@ -1,4 +1,4 @@
-## Installation
+## Dependencies
 
 Windows binaries: https://github.com/stotiks/mmx-node/releases
 
@@ -31,7 +31,7 @@ sudo adduser $USER video
 sudo adduser $USER render
 ```
 
-### Building
+## Building
 
 ```
 git clone https://github.com/madMAx43v3r/mmx-node.git
