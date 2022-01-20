@@ -51,7 +51,10 @@ However there will be a time limit for k30 and k31, ~3 years for k30 and ~6 year
 To add a plot directory add the path to `plot_dirs` array in `config/local/Harvester.json`, for example:
 ```
 {
-	"plot_dirs": ["/mnt/drive1/plots/", "/mnt/drive2/plots/"]
+	"plot_dirs": [
+		"/mnt/drive1/plots/",
+		"/mnt/drive2/plots/"
+	]
 }
 ```
 Directories are searched recursively by default. To disable recursive search you can set `recursive_search` to `false` in `Harvester.json`.
