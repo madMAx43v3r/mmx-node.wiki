@@ -100,6 +100,12 @@ mmx wallet send -a 10 -t mmx16e6ecj2a5u5gvxfrwjdh5v7s5x5snclj3vft5atr3pagxddq7d9
 ```
 Make sure to replace the address with your contract address.
 
+You should see the staked balances in `mmx wallet show`:
+```
+Contract: mmx16e6ecj2a5u5gvxfrwjdh5v7s5x5snclj3vft5atr3pagxddq7d9qdqhc2q (mmx.contract.Staking)
+  Balance: 10 MMX (10000000)
+```
+
 The rewards will be sent to `reward_addr` when you remove the balance from this contract again. However there is a minimum period the coins have to be residing in the contract, on testnet it's currently just 18 blocks. You can withdraw before that time, but you wont get any rewards.
 
 To withdraw balance from the contract and trigger a minting reward:
