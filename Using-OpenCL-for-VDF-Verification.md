@@ -40,7 +40,7 @@ Windows: https://google.com/search?q=amd+graphics+driver+download
 Install CUDA, may the force be with you: \
 https://www.google.com/search?q=nvidia+cuda+download
 
-### Arch Linux:
+### Arch Linux
 ```
 sudo pacman -S nvidia nvidia-utils opencl-nvidia
 ```
