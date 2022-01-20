@@ -6,7 +6,7 @@ source ./activate.sh
 
 The node needs to be running, see [Getting Started](https://github.com/madMAx43v3r/mmx-node/wiki/Getting-Started) for how to start it.
 
-### Wallet CLI
+## Wallet CLI
 To check your balance: `mmx wallet show`
 
 To show wallet activity: `mmx wallet log`
@@ -25,7 +25,7 @@ To get the seed value from a wallet: `mmx wallet get seed`
 
 To use a non-default wallet specify `-j <index>` with above commands (at the end).
 
-### Node CLI
+## Node CLI
 To check on the node: `mmx node info`
 
 To check on the peers: `mmx node peers`
@@ -46,7 +46,7 @@ To force a re-sync: `mmx node sync`
 
 To get connected peers: `mmx node get peers`
 
-### Farmer CLI
+## Farmer CLI
 To check on the farm: `mmx farm info`
 
 To get total space in bytes: `mmx farm get space`
