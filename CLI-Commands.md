@@ -1,5 +1,3 @@
-## CLI
-
 To use the CLI:
 ```
 cd mmx-node
