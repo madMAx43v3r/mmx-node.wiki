@@ -107,6 +107,5 @@ After withdrawing the balance you should see the reward being sent your `reward_
 ```
 [9759] RECEIVE + 0.33 MMT (330000) -> mmx1nn8u9etvnghq7x8atj2y55he76z9yvxalc9t3nx8ym0xqr4yuzvsdf8jp8
 [9759] RECEIVE + 10 MMX (10000000) -> mmx1nn8u9etvnghq7x8atj2y55he76z9yvxalc9t3nx8ym0xqr4yuzvsdf8jp8
-
 ```
 You can also send the funds right back to the contract.
