@@ -79,19 +79,24 @@ mmx wallet deploy path/to/contract.json
 ```
 You will see that the contract has been deployed together with it's address:
 ```
-Deployed mmx.contract.Staking as mmx1t3x52rh3wt3h5vllhfsj24gpudmn5zud7j7dkf0p52ux8hlc53tsj7xr0u
+Deployed mmx.contract.Staking as mmx16e6ecj2a5u5gvxfrwjdh5v7s5x5snclj3vft5atr3pagxddq7d9qdqhc2q
 ```
 Note: You need some MMX to perform this step, around 0.01 MMX should be enough.
 
 After deploying the contract you should be able to see it in `mmx wallet show`:
 ```
-Contract: mmx1t3x52rh3wt3h5vllhfsj24gpudmn5zud7j7dkf0p52ux8hlc53tsj7xr0u (mmx.contract.Staking)
+Contract: mmx16e6ecj2a5u5gvxfrwjdh5v7s5x5snclj3vft5atr3pagxddq7d9qdqhc2q (mmx.contract.Staking)
 ```
 Note: The address will be different for you.
 
+To confirm the contracts content you can dump it via:
+```
+mmx node get contract mmx16e6ecj2a5u5gvxfrwjdh5v7s5x5snclj3vft5atr3pagxddq7d9qdqhc2q
+```
+
 Now you can send `MMX` to this contract via:
 ```
-mmx wallet send -a 10 -t mmx1t3x52rh3wt3h5vllhfsj24gpudmn5zud7j7dkf0p52ux8hlc53tsj7xr0u
+mmx wallet send -a 10 -t mmx16e6ecj2a5u5gvxfrwjdh5v7s5x5snclj3vft5atr3pagxddq7d9qdqhc2q
 ```
 Make sure to replace the address with your contract address.
 
@@ -99,7 +104,7 @@ The rewards will be sent to `reward_addr` when you remove the balance from this 
 
 To withdraw balance from the contract and trigger a minting reward:
 ```
-mmx wallet send_from -a 10 -s mmx1t3x52rh3wt3h5vllhfsj24gpudmn5zud7j7dkf0p52ux8hlc53tsj7xr0u -t mmx1nn8u9etvnghq7x8atj2y55he76z9yvxalc9t3nx8ym0xqr4yuzvsdf8jp8
+mmx wallet send_from -a 10 -s mmx16e6ecj2a5u5gvxfrwjdh5v7s5x5snclj3vft5atr3pagxddq7d9qdqhc2q -t mmx1nn8u9etvnghq7x8atj2y55he76z9yvxalc9t3nx8ym0xqr4yuzvsdf8jp8
 ```
 Make sure to replace the source `-s` with your contract address and target `-t` with your destination address.
 
