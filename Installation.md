@@ -18,7 +18,7 @@ sudo pacman -S base-devel git cmake zlib libsecp256k1 rocksdb libsodium opencl-h
 
 Fedora Linux:
 ```
-yum install git cmake clinfo gcc libsecp256k1-devel rocksdb rocksdb-devel libsodium ocl-icd-devel opencl-headers opencl-utils ghc-zlib
+yum install kernel-devel git cmake clinfo gcc gcc-c++ libsecp256k1-devel rocksdb rocksdb-devel libsodium ocl-icd-devel opencl-headers opencl-utils ghc-zlib
 ```
 
 OpenCL provides faster and more efficient VDF verification using an integrated or dedicated GPU.
