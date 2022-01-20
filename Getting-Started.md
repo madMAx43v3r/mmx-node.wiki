@@ -59,12 +59,12 @@ Directories are searched recursively by default. To disable recursive search you
 
 First perform the installation and setup steps.
 
-To run a node for current `testnet3`
+To run a node for the current testnet:
 ```
 ./run_node.sh
 ```
 
-You can enable port forwarding on TCP port 12333 if you want to help out the network and accept incoming connections.
+You can enable port forwarding on TCP port 12334 if you want to help out the network and accept incoming connections.
 
 To set a custom storage path for the blockchain, etc:
 ```
@@ -93,7 +93,7 @@ To run a light node:
 ```
 ./run_light_node.sh
 ```
-Light node data will end up in `testnet3/light_node/` by default, there is no conflict with data from a full node.
+Light node data will end up in `testnetX/light_node/` by default, there is no conflict with data from a full node.
 
 Note: You cannot add a new wallet afterwards (or increase the number of addresses), if you do so you have to re-sync from scratch.
 
@@ -133,9 +133,8 @@ To re-sync from scratch delete `block_chain.dat`.
 
 After stopping the node:
 ```
+rm NETWORK
 ./update.sh
-rm config/local/mmx_node.json
-rm block_chain.dat known_peers.dat NETWORK
 ./run_node.sh
 ```
-`block_chain.dat`, `known_peers.dat` and `logs` are now stored in `testnet3` folder by default.
+Blockchain data are now stored in `testnetX` folder by default.
