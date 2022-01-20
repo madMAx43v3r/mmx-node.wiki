@@ -77,6 +77,10 @@ Once you have written the contract you can deploy it on the blockchain:
 ```
 mmx wallet deploy path/to/contract.json
 ```
+You will see that the contract has been deployed together with it's address:
+```
+Deployed mmx.contract.Staking as mmx1t3x52rh3wt3h5vllhfsj24gpudmn5zud7j7dkf0p52ux8hlc53tsj7xr0u
+```
 Note: You need some MMX to perform this step, around 0.01 MMX should be enough.
 
 After deploying the contract you should be able to see it in `mmx wallet show`:
