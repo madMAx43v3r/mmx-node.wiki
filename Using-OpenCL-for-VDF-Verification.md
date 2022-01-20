@@ -1,5 +1,6 @@
 # OpenCL
 Using OpenCL is an optional feature for farming mmx. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even a CPU integrated iGPU) can increase both performance and power efficiency.
+
 ## OpenCL for Intel iGPUs
 
 Ubuntu 20.04, 21.04
@@ -13,6 +14,8 @@ sudo add-apt-repository ppa:intel-opencl/intel-opencl
 sudo apt update
 sudo apt install intel-opencl-icd
 ```
+
+If the above doesn't work, you can try installing the latest drivers: https://dgpu-docs.intel.com/installation-guides/ubuntu/ubuntu-focal.html
 
 For older Intel CPUs like `Ivy Bridge` or `Bay Trail` you need this package:
 ```
