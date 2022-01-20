@@ -69,3 +69,19 @@ make -j8
 cd ..
 ./make_devel.sh -DWITH_SECP256K1=1
 ```
+
+### Custom RocksDB build
+
+On some platforms, like Ubuntu 18.04, the provided RocksDB package is faulty and will cause linker errors when building mmx-node.
+
+To solve the issue, you have to compile RocksDB manually as follows:
+```
+git clone https://github.com/facebook/rocksdb.git
+cd rocksdb
+USE_RTTI=1 make -j8 shared_lib
+sudo make install
+```
+
+Make sure to uninstall any system package which provides a faulty version of RocksDB, like `librocksdb-dev`.
+
+(For some reason RocksDB developers thought it be a great idea to compile unusable libraries by default)
