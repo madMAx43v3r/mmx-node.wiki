@@ -95,7 +95,7 @@ mmx wallet send -a 10 -t mmx1t3x52rh3wt3h5vllhfsj24gpudmn5zud7j7dkf0p52ux8hlc53t
 ```
 Make sure to replace the address with your contract address.
 
-The rewards will be sent to `reward_addr` when you remove the balance from this contract again. However there is a minimum period the coins have to be residing in the contract, on testnet it's currently just 18 blocks. You can withdraw before that time, but wont get any rewards.
+The rewards will be sent to `reward_addr` when you remove the balance from this contract again. However there is a minimum period the coins have to be residing in the contract, on testnet it's currently just 18 blocks. You can withdraw before that time, but you wont get any rewards.
 
 To withdraw balance from the contract and trigger a minting reward:
 ```
