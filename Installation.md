@@ -79,7 +79,7 @@ To solve the issue, you have to compile RocksDB manually as follows:
 git clone https://github.com/facebook/rocksdb.git
 cd rocksdb
 USE_RTTI=1 make -j8 shared_lib
-sudo make install
+sudo make install-shared
 ```
 
 Make sure to uninstall any system package which provides a faulty version of RocksDB, like `librocksdb-dev`.
