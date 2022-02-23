@@ -1,4 +1,4 @@
-Using OpenCL is an optional feature for farming mmx. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even a CPU integrated iGPU) can increase both performance and power efficiency.
+Using OpenCL is an optional feature for farming mmx. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even a CPU integrated iGPU) can increase both performance and power efficiency. **During initial blockchain sync CPU usage will be very high.** Once the blockchain is synced you will see the line: `[Node] INFO: Verified VDF for height 239702, delta = 10.111297 sec, took 0.089002 sec` which indicates that your full node is now verifying the current farming height's VDF. If OpenCL is not being utilized for VDF verification, you should see relatively high CPU usage across all cores. If the timelord is running, you will see high CPU usage on only 2 cores, with low CPU usage on the remaining cores when OpenCL is being utilized for VDF verification.
 
 ## OpenCL for Intel iGPUs
 
@@ -33,6 +33,16 @@ https://www.amd.com/en/support/kb/release-notes/rn-amdgpu-unified-linux-21-30
 ./amdgpu-pro-install -y --opencl=pal,legacy
 ```
 Mesa drivers with opencl drivers do seem to work, but performance is very poor (VDF verification >4x longer).\
+To install mesa drivers:\
+Ubuntu:
+```
+sudo apt install mesa-opencl-icd
+```
+Arch:
+```
+sudo pacman -S mesa mesa-utils opencl-mesa
+```
+
 Windows: https://google.com/search?q=amd+graphics+driver+download
 
 ## OpenCL for Nvidia GPUs
