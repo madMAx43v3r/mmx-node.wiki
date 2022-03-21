@@ -66,7 +66,7 @@ To start staking you first create a `mmx.contract.Staking` contract as follows:
 {
 	"__type": "mmx.contract.Staking",
 	"owner": "mmx1nn8u9etvnghq7x8atj2y55he76z9yvxalc9t3nx8ym0xqr4yuzvsdf8jp8",
-	"currency": "mmx1qyhvjyeumwzc6wfpkhg5cd936eprlmju3d5tj6zyyfdvrx7g2xrs6tvg3e",
+	"currency": "mmx1rywgqms3crugehp22c624w02g6ls7y2frq8kwc0fcyxa5ywusldsc8s5qj",
 	"reward_addr": "mmx1nn8u9etvnghq7x8atj2y55he76z9yvxalc9t3nx8ym0xqr4yuzvsdf8jp8"
 }
 ```
