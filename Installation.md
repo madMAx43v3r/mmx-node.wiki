@@ -45,6 +45,12 @@ To update to latest version:
 ./update.sh
 ```
 
+To switch to latest testnet:
+```
+rm NETWORK
+./update.sh
+```
+
 ### Windows via WSL
 
 To setup Ubuntu 20.04 in WSL on Windows you can follow the tutorial over here: \
