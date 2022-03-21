@@ -82,6 +82,11 @@ USE_RTTI=1 make -j8 shared_lib
 sudo make install-shared
 ```
 
+You might have to set LD_LIBRARY_PATH for it to find the library:
+```
+export LD_LIBRARY_PATH=/usr/local/lib/
+```
+
 Make sure to uninstall any system package which provides a faulty version of RocksDB, like `librocksdb-dev`.
 
 (For some reason RocksDB developers thought it be a great idea to compile unusable libraries by default)
