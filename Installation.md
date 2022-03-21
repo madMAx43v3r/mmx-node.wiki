@@ -96,3 +96,7 @@ export LD_LIBRARY_PATH=/usr/local/lib/
 Make sure to uninstall any system package which provides a faulty version of RocksDB, like `librocksdb-dev`.
 
 (For some reason RocksDB developers thought it be a great idea to compile unusable libraries by default)
+
+### Custom storage path
+
+To change the storage path for everything you can set environment variable `MMX_HOME`. By default the current directory is used, ie. `mmx-node`.
