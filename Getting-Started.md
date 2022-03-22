@@ -154,7 +154,7 @@ screen -r node (to attach again)
 
 To re-sync starting from a specific height: `./run_node.sh --Node.replay_height <height>`.
 This is needed if for some reason you forked from the network. Just subtract 500 or 1000 blocks from the current height you are stuck at.
-To re-sync from scratch delete `block_chain.dat`.
+To re-sync from scratch delete `block_chain.dat` and `db` folder in `testnetX`.
 
 ### Switching to latest testnet
 
