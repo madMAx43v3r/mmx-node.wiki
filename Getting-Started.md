@@ -30,7 +30,7 @@ Note: Alternatively you can create a wallet in the GUI now: http://localhost:113
 
 ## Configuration
 
-### Custom Farmer Reward Address
+#### Custom Farmer Reward Address
 
 Create / Edit file `config/local/Farmer.json`:
 ```
@@ -40,7 +40,7 @@ Create / Edit file `config/local/Farmer.json`:
 ```
 By default the first address of the first wallet is used.
 
-### Custom Timelord Reward Address
+#### Custom Timelord Reward Address
 
 Create / Edit file `config/local/Farmer.json`:
 ```
