@@ -28,6 +28,28 @@ Note: A node / farmer restart is needed for the farmer to pick up a new wallet.
 
 Note: Alternatively you can create a wallet in the GUI now: http://localhost:11380/gui/#/wallet/create
 
+## Configuration
+
+### Custom Farmer Reward Address
+
+Create / Edit file `config/local/Farmer.json`:
+```
+{
+	"reward_addr": "mmx1..."
+}
+```
+By default the first address of the first wallet is used.
+
+### Custom Timelord Reward Address
+
+Create / Edit file `config/local/Farmer.json`:
+```
+{
+	"reward_addr": "mmx1..."
+}
+```
+By default the first address of the first wallet is used.
+
 ## Plotting
 
 To get the farmer and pool keys for plotting:
