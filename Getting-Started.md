@@ -6,6 +6,8 @@ source ./activate.sh
 
 ## Creating a Wallet
 
+Note: Alternatively you can create a wallet in the GUI now: http://localhost:11380/gui/#/wallet/create
+
 ```
 mmx wallet create [-f filename]
 ```
@@ -23,6 +25,9 @@ To get the seed value from a wallet:
 ```
 mmx wallet get seed [-j index]
 ```
+
+Note: A node / farmer restart is needed for the farmer to pick up a new wallet.
+
 ## Plotting
 
 To get the farmer and pool keys for plotting:
