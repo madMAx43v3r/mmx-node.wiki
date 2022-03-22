@@ -99,4 +99,4 @@ Make sure to uninstall any system package which provides a faulty version of Roc
 
 ### Custom storage path
 
-To change the storage path for everything you can set environment variable `MMX_HOME`. By default the current directory is used, ie. `mmx-node`.
+To change the storage path for everything you can set environment variable `MMX_HOME` to `/your/path/` (trailing slash required). By default the current directory is used, ie. `mmx-node`.
