@@ -42,7 +42,7 @@ By default the first address of the first wallet is used.
 
 #### Custom Timelord Reward Address
 
-Create / Edit file `config/local/Farmer.json`:
+Create / Edit file `config/local/TimeLord.json`:
 ```
 {
 	"reward_addr": "mmx1..."
