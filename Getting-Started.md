@@ -49,7 +49,8 @@ To add a plot directory add the path to `plot_dirs` array in `config/local/Harve
 {
 	"plot_dirs": [
 		"/mnt/drive1/plots/",
-		"/mnt/drive2/plots/"
+		"/mnt/drive2/plots/",
+		"C:/windows/path/example/"
 	]
 }
 ```
