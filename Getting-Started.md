@@ -91,7 +91,7 @@ To run a node for the current testnet:
 ./run_node.sh
 ```
 
-You can enable port forwarding on TCP port 12334 if you want to help out the network and accept incoming connections.
+You can enable port forwarding on TCP port 12335 if you want to help out the network and accept incoming connections.
 
 To set a custom storage path for the blockchain, etc:
 ```
