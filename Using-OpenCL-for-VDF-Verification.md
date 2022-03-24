@@ -1,4 +1,12 @@
-Using OpenCL is an optional feature for farming mmx. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even a CPU integrated iGPU) can increase both performance and power efficiency. **During initial blockchain sync CPU usage will be very high.** Once the blockchain is synced you will see the line: `[Node] INFO: Verified VDF for height 239702, delta = 10.111297 sec, took 0.089002 sec` which indicates that your full node is now verifying the current farming height's VDF. If OpenCL is not being utilized for VDF verification, you should see relatively high CPU usage across all cores. If the timelord is running, you will see high CPU usage on only 2 cores, with low CPU usage on the remaining cores when OpenCL is being utilized for VDF verification.
+Using OpenCL is an optional feature for farming mmx. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even a CPU integrated iGPU) can increase both performance and power efficiency.
+
+**During initial blockchain sync CPU usage will be very high.**
+
+Once the blockchain is synced you will see the line: `[Node] INFO: Verified VDF for height 239702, delta = 10.111297 sec, took 0.089002 sec` 
+
+Which indicates that your full node is now verifying the current farming height's VDF.
+
+If OpenCL is not being utilized for VDF verification, you should see relatively high CPU usage across all cores. If the timelord is running, you will see high CPU usage on only 2 cores, with low CPU usage on the remaining cores when OpenCL is being utilized for VDF verification.
 
 ## OpenCL for Intel iGPUs
 
