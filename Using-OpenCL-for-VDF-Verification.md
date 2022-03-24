@@ -47,8 +47,14 @@ Windows: https://google.com/search?q=amd+graphics+driver+download
 
 ## OpenCL for Nvidia GPUs
 
-Install CUDA, may the force be with you: \
-https://www.google.com/search?q=nvidia+cuda+download
+Install Nvidia drivers.
+
+### Ubuntu
+
+```
+sudo apt install nvidia-driver-470
+```
+Version 470 still works with older Kepler cards like a Quadro K2000.
 
 ### Arch Linux
 ```
