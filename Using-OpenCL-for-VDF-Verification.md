@@ -38,8 +38,7 @@ Make sure your iGPU is not somehow disabled, like here for example: https://comm
 ## OpenCL for AMD GPUs
 
 Linux: \
-https://www.amd.com/en/support/kb/release-notes/rn-amdgpu-unified-linux-21-20 \
-https://www.amd.com/en/support/kb/release-notes/rn-amdgpu-unified-linux-21-30
+https://www.amd.com/en/support/kb/release-notes/rn-amdgpu-unified-linux-21-50
 
 ```
 ./amdgpu-pro-install -y --opencl=pal,legacy
