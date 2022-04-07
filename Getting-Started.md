@@ -48,7 +48,15 @@ Create / Edit file `config/local/TimeLord.json`:
 	"reward_addr": "mmx1..."
 }
 ```
-By default the first address of the first wallet is used.
+
+#### Fixed Node Peers
+
+Create / Edit file `config/local/Router.json`:
+```
+{
+	"fixed_peers": ["192.168.0.123"]
+}
+```
 
 ## Plotting
 
