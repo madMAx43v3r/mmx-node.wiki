@@ -58,6 +58,11 @@ Create / Edit file `config/local/Router.json`:
 }
 ```
 
+#### Disable Timelord
+```
+echo false > config/local/timelord
+```
+
 ## Plotting
 
 To get the farmer and pool keys for plotting:
