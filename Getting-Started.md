@@ -29,6 +29,7 @@ Note: A node / farmer restart is needed for the farmer to pick up a new wallet.
 Note: Alternatively you can create a wallet in the GUI now: http://localhost:11380/gui/#/wallet/create
 
 ## Configuration
+Note: Capitalization of configuration files matters.
 
 #### Custom Farmer Reward Address
 
