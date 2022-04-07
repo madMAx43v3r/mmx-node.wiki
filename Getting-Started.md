@@ -54,7 +54,7 @@ Create / Edit file `config/local/TimeLord.json`:
 Create / Edit file `config/local/Router.json`:
 ```
 {
-	"fixed_peers": ["192.168.0.123"]
+	"fixed_peers": ["192.168.0.123", "more"]
 }
 ```
 
