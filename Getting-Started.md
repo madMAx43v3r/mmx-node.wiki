@@ -29,7 +29,8 @@ Note: A Node / Farmer restart is needed for the farmer to pick up a new wallet.
 Note: Alternatively you can create a wallet in the GUI now: http://localhost:11380/gui/#/wallet/create
 
 ## Configuration
-Note: Capitalization of configuration files matters.
+Note: Capitalization of configuration files matters. \
+Note: Any config changes require a node restart to become effective.
 
 #### Custom Farmer Reward Address
 
@@ -63,6 +64,7 @@ Create / Edit file `config/local/Router.json`:
 ```
 echo false > config/local/timelord
 ```
+If you have a slow CPU this is recommended and maybe even needed to stay in sync.
 
 ## Plotting
 
@@ -111,12 +113,6 @@ To set a custom storage path for the blockchain, wallet files, etc:
 ```
 export MMX_HOME=/your/path/
 ```
-
-To disable the `TimeLord` specify `--timelord 0` on the command line.
-Alternatively, you can also disable it by default: `echo false > config/local/timelord`.
-If you have a slow CPU this is recommended and maybe even needed to stay in sync.
-
-Any config changes require a node restart to become effective.
 
 ### Light Node
 
