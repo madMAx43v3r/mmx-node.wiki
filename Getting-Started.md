@@ -12,7 +12,7 @@ mmx wallet create [-f filename]
 
 The file name argument is optional, by default it is `wallet.dat`, which is already included in the default configuration.
 
-To use more wallets add the paths to `key_files+` array in `config/local/Wallet.json`.
+To use more wallets add the paths to `key_files` array in `config/local/Wallet.json`.
 
 To create a wallet with a known seed value:
 ```
