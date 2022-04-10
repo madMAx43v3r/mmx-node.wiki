@@ -19,7 +19,7 @@ To create a wallet with a known seed value:
 mmx wallet create <seed> [-f filename]
 ```
 
-To get the seed value from a wallet:
+To get the seed value from a wallet (with Node already running):
 ```
 mmx wallet get seed [-j index]
 ```
