@@ -113,6 +113,7 @@ To set a custom storage path for the blockchain, wallet files, etc:
 ```
 export MMX_HOME=/your/path/
 ```
+Wallet files will end up in `MMX_HOME`, everything else in a `testnetX` subfolder. By default `MMX_HOME` is not set, so it's the current directory.
 
 ### Light Node
 
