@@ -157,3 +157,9 @@ rm NETWORK
 ./run_node.sh
 ```
 Blockchain data are now stored in `testnetX` folder by default.
+
+## Access the GUI on Linux
+
+The GUI is available on: http://localhost:11380/gui/
+
+Check `$MMX_HOME/PASSWD` for the login password, it's generated automatically on first launch.
