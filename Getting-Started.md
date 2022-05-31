@@ -98,6 +98,7 @@ To add a plot directory add the path to `plot_dirs` array in `config/local/Harve
 }
 ```
 Directories are searched recursively by default. To disable recursive search you can set `recursive_search` to `false` in `Harvester.json`.
+
 ## Running a Node
 
 First perform the installation and setup steps.
@@ -114,19 +115,6 @@ To set a custom storage path for the blockchain, wallet files, etc:
 export MMX_HOME=/your/path/
 ```
 Wallet files will end up in `MMX_HOME`, everything else in a `testnetX` subfolder. By default `MMX_HOME` is not set, so it's the current directory.
-
-### Light Node
-
-The node can be run in a "light mode" which filters out any transactions which don't concern your addresses, in addition to disabling message relaying and transaction verification.
-A light node relies on other full nodes to validate transactions and only checks that transactions of interest were included in blocks with valid proof (aka SPV, Simplified Payment Verification). 
-
-To run a light node:
-```
-./run_light_node.sh
-```
-Light node data will end up in `testnetX/light_node/` by default, there is no conflict with data from a full node.
-
-Note: You cannot add a new wallet afterwards (or increase the number of addresses), if you do so you have to re-sync from scratch.
 
 ### Reducing network traffic
 
