@@ -4,6 +4,8 @@ cd mmx-node
 source ./activate.sh
 ```
 
+For Windows: Open `mmx_cmd.cmd` to get a terminal that's already setup.
+
 The node needs to be running, see [Getting Started](https://github.com/madMAx43v3r/mmx-node/wiki/Getting-Started) for how to start it.
 
 ## Wallet CLI
