@@ -1,5 +1,3 @@
-# mmx-node
-
 MMX is a blockchain written from scratch using Chia's Proof Of Space and a SHA256 VDF similar to Solana.
 
 It's main features are as follows:
