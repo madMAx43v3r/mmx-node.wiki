@@ -37,12 +37,20 @@ Make sure your iGPU is not somehow disabled, like here for example: https://comm
 
 ## OpenCL for AMD GPUs
 
-Linux: \
-https://www.amd.com/en/support/kb/release-notes/rn-amdgpu-unified-linux-21-50
+Ubuntu:
+Download from `https://repo.radeon.com/amdgpu-install/latest/ubuntu/...deb`
+Change directory to the Download folder and install with `dpkg -i ...deb`
+Follow on-screen instructions and at this time, it might be a good idea to run:
+```
+apt update
+apt upgrade
+```
 
+Arch Linux:
 ```
-./amdgpu-pro-install -y --opencl=pal,legacy
+sudo pacman -S opencl-amd
 ```
+
 Mesa drivers with opencl drivers do seem to work, but performance is very poor (VDF verification >4x longer).\
 To install mesa drivers:\
 Ubuntu:
