@@ -39,14 +39,14 @@ Make sure your iGPU is not somehow disabled, like here for example: https://comm
 
 Ubuntu:
 
-Download installer from `https://repo.radeon.com/amdgpu-install/latest/ubuntu/...deb`
+Download installer (with `wget`) from `https://repo.radeon.com/amdgpu-install/latest/ubuntu/`
 
-Change directory to the Download folder and install with `dpkg -i ...deb`
+Change directory to the Download folder and install with `sudo dpkg -i amdgpu-install*.deb`
 
 Follow on-screen instructions and then run:
 ```
-apt update
-apt upgrade
+sudo apt update
+sudo apt upgrade
 ```
 
 Arch Linux:
