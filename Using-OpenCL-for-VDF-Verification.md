@@ -38,9 +38,12 @@ Make sure your iGPU is not somehow disabled, like here for example: https://comm
 ## OpenCL for AMD GPUs
 
 Ubuntu:
+
 Download from `https://repo.radeon.com/amdgpu-install/latest/ubuntu/...deb`
+
 Change directory to the Download folder and install with `dpkg -i ...deb`
-Follow on-screen instructions and at this time, it might be a good idea to run:
+
+Follow on-screen instructions and then run:
 ```
 apt update
 apt upgrade
