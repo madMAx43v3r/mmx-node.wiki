@@ -15,7 +15,7 @@ To show wallet activity: `mmx wallet log`
 
 To send coins: `mmx wallet send -a 1.234 -t <address>`
 
-To show the first 10 addresses: `mmx wallet show 10`
+To show the first 10 addresses: `mmx wallet show 10` (max = 100)
 
 To get a specific receiving address: `mmx wallet get address <index>`
 
