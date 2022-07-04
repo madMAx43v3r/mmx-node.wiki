@@ -53,7 +53,7 @@ rm NETWORK
 
 ## Rebuilding
 
-If you suspect some files might not build properly or if you want to recompile, run:
+If you suspect some files might not build properly or if you want to recompile, stop the node then run:
 ```
 rm -rf build
 ./update.sh
