@@ -51,6 +51,14 @@ rm NETWORK
 ./update.sh
 ```
 
+## Rebuilding
+
+If you suspect some files might not build properly or if you want to recompile, run:
+```
+rm -rf build
+./update.sh
+```
+
 ### Windows via WSL
 
 To setup Ubuntu 20.04 in WSL on Windows you can follow the tutorial over here: \
