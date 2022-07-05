@@ -4,7 +4,7 @@ It's main features are as follows:
 - High performance (1000 transactions per second or more)
 - Custom high-level VM for smart contracts (similar to JavaScript)
 - Variable supply (block reward scales with netspace, but also is capped by TX fees)
-- Consistent block times (every 10 seconds a block is created)
+- Consistent block times (every 8 seconds a block is created)
 - Native token and NFT support (atomic swaps with standard transactions)
 - Non-interactive offers for off-chain / on-chain trading (like in Chia)
 - Energy efficient Proof of Space (same as Chia)
