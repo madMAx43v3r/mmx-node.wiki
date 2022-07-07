@@ -9,7 +9,7 @@ No. Like Chives, mmx is using unique plots to differentiate itself from Chia. Th
 ### _Will the plots I create now work on mainnet?_
 Yes, there was an initial need to replot when a potential exploit was discovered that would allow usage of non-mmx plots. As it currently stands, all plots that are valid on testnet3 that were made with the latest release of the mad max plotter will work on mainnet.
 ### _Will there be portable pool plots?_
-That is an intended feature to be ready before mainnet launch.
+That is an intended feature to be ready before mainnet launch. Any "plotnft" created on testnet will not be valid on mainnet due to it being a different blockchain. Any "plotnft" plots created during testnet will need to be replotted in the next testnet or mainnet.
 ### _What is the minimum/maximum k-size for plots?_
 For testnet, the minimum k-size is k26, for mainnet the minimum k-size will be k30 for 3 years, and then k31 for an additional 3 years. There is currently no maximum k-size limit (except k40 is currently a coded in limit) but the maximum you can currently plot is k34 with the latest mad max plotter, unless you write a custom implementation of chiapos.
 ### _Will the mmx coins I farm now stay in my wallet for mainnet?_
