@@ -21,8 +21,10 @@ Launch of mainnet is planned for Q4 2022. Currently _testnet6_ is running. Coins
 See `#mmx-news` and `#mmx-general` on discord: https://discord.gg/BswFhNkMzY
 
 
-## WebGUI
+## Access WebGUI
 
 To access WebGUI, go to: http://localhost:11380/gui/
+
+Check $MMX_HOME/PASSWD for the login password, it's automatically generated at first launch.
 
 Only available on localhost, because of _full access_ to your wallet.
