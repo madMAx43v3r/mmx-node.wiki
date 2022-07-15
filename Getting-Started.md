@@ -158,8 +158,11 @@ rm NETWORK
 ```
 Blockchain data are now stored in `testnetX` folder by default.
 
-## Access the GUI on Linux
 
-The GUI is available on: http://localhost:11380/gui/
+## Access WebGUI
 
-Check `$MMX_HOME/PASSWD` for the login password, it's generated automatically on first launch.
+To access WebGUI, go to: http://localhost:11380/gui/
+
+Check $MMX_HOME/PASSWD for the login password, it's automatically generated at first launch.
+
+Only available on localhost, because of _full access_ to your wallet.
