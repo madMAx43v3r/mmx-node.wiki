@@ -20,14 +20,6 @@ Launch of mainnet is planned for Q4 2022. Currently _testnet6_ is running. Coins
 
 See `#mmx-news` and `#mmx-general` on discord: https://discord.gg/BswFhNkMzY
 
-## Installation / Setup / Usage
-
-Please take a look at the Wiki:
-
-- [Installation](https://github.com/madMAx43v3r/mmx-node/wiki/Installation)
-- [Getting-Started](https://github.com/madMAx43v3r/mmx-node/wiki/Getting-Started)
-- [CLI-Commands](https://github.com/madMAx43v3r/mmx-node/wiki/CLI-Commands)
-- [Frequently-Asked-Questions](https://github.com/madMAx43v3r/mmx-node/wiki/Frequently-Asked-Questions)
 
 ## WebGUI
 
