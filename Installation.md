@@ -1,6 +1,6 @@
 ## Dependencies
 
-Windows binaries: https://github.com/stotiks/mmx-node/releases
+Windows binaries and executables: https://github.com/stotiks/mmx-node/releases
 
 Note: OpenCL packages are optional, ie. `ocl-icd-opencl-dev`, etc.
 
@@ -22,8 +22,11 @@ yum install kernel-devel git cmake clinfo gcc gcc-c++ libsecp256k1-devel rocksdb
 ```
 
 OpenCL provides faster and more efficient VDF verification using an integrated or dedicated GPU.
+
 A standard iGPU found in Intel CPUs with 192 shader cores is plenty fast enough.
+
 If you dont have a fast quad core CPU (>3 GHz) or higher core count CPU, it is required to have a GPU with OpenCL support.
+
 
 Make sure to be in the `video` and or `render` group (depends on distribution) to be able to access a GPU:
 ```
