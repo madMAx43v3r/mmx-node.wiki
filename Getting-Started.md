@@ -77,7 +77,7 @@ The node needs to be running for this command to work. (`-j` to specify the inde
 
 Note: During plotting, the node does not need to be running (the plotter doesn't even need internet connection).
 
-Then use the latest version of my plotter and add the parameter "-x 11337".
+To make MMX plots, download the latest version of my plotter and run it with the parameter "-x 11337".
 
 For Linux:   https://github.com/madMAx43v3r/chia-plotter/
 
