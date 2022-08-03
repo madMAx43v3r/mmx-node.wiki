@@ -77,11 +77,10 @@ The node needs to be running for this command to work. (`-j` to specify the inde
 
 Note: During plotting, the node does not need to be running (the plotter doesn't even need internet connection).
 
-To make MMX plots, download the latest version of my plotter and run it with the parameter "-x 11337".
+Once you're ready to make MMX plots, run the latest version of my plotter and add the parameter "-x 11337".
 
-For Linux:   https://github.com/madMAx43v3r/chia-plotter/
+Download plotter here: https://github.com/madMAx43v3r/chia-plotter/
 
-For Windows: https://github.com/MMX-World/mmx-plotter/
 
 It will show the following output at the beginning to confirm the new plot format (from testnet3 onwards):
 ```
