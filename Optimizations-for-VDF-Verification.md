@@ -1,12 +1,21 @@
-Using OpenCL is an optional feature for farming MMX. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even a CPU integrated iGPU) can increase both performance and power efficiency.
+## AVX2 Optimizations
 
-**During initial blockchain sync CPU usage will be very high in any case.**
+VDF verification is now optimized for CPUs that support AVX2. AVX2 acceleration is automatic when starting a node.
 
-Once the blockchain is synced you will see these lines:
+To disable VDF verification done on GPU with OpenCL, run `./run_node.sh --Node.opencl_device -1` when running your node.
+
+Or for a more permanent solution, edit your Node.json file in ~/config/local/ and set `opencl_device` value to -1.
+
+
+Using OpenCL is an optional (but highly recommended) feature for farming MMX. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even an APU  with integrated GPU) can increase both performance and power efficiency.
+
+**During initial blockchain sync, CPU usage will be very high in any case.**
+
+Once the blockchain is synced, you will see these lines:
 ```
-[Node] INFO: Verified VDF for height 239702, delta = 10.111297 sec, took 0.089002 sec
+[Node] INFO: Verified VDF for height 239702, delta = 10.111297 sec, took 0.089002 sec.
 ```
-Which indicates that your full node is now verifying the current VDFs as they are received. Your GPU would now be used every ~8 seconds.
+which indicates that your node is now verifying the current VDFs as they are received. Your GPU would now be utilized every ~8 seconds.
 
 If OpenCL is not being utilized for VDF verification, you should see relatively high CPU usage across all cores every ~8 seconds.
 
