@@ -1,12 +1,3 @@
-## AVX2 Optimizations
-
-VDF verification is now optimized for CPUs that support AVX2. AVX2 acceleration is automatic when starting a node.
-
-To disable VDF verification done on GPU with OpenCL, run `./run_node.sh --Node.opencl_device -1` when running your node.
-
-Or for a more permanent solution, edit your Node.json file in ~/config/local/ and set `opencl_device` value to -1.
-
-
 Using OpenCL is an optional (but highly recommended) feature for farming MMX. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even an APU  with integrated GPU) can increase both performance and power efficiency.
 
 **During initial blockchain sync, CPU usage will be very high in any case.**
@@ -99,3 +90,11 @@ yay -S nvidia-470xx-dkms nvidia-470xx-utils opencl-nvidia-470xx
 Fermi series newest driver: 390xx
 yay -S nvidia-390xx-dkms nvidia-390xx-utils opencl-nvidia-390xx
 ```
+
+## AVX2 Optimizations
+
+VDF verification is now optimized for CPUs that support AVX2. AVX2 acceleration is automatic when starting a node.
+
+To disable VDF verification done on GPU with OpenCL, run `./run_node.sh --Node.opencl_device -1` when running your node.
+
+Or for a more permanent solution, edit your Node.json file in ~/config/local/ and set `opencl_device` value to -1.
