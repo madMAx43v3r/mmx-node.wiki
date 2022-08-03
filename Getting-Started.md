@@ -75,8 +75,11 @@ mmx wallet keys [-j index]
 
 The node needs to be running for this command to work. (`-j` to specify the index of a non-default wallet)
 
-Then use the latest version of my plotter with `-x 11337` argument: https://github.com/madMAx43v3r/chia-plotter \
-For windows: https://github.com/MMX-World/mmx-plotter/releases/tag/v0.0.1
+Note: The node does not need to be running during plotting (or even connected to the internet).
+
+Then use the latest version of my plotter and add the parameter "-x 11337".
+For Linux:   https://github.com/madMAx43v3r/chia-plotter/
+For Windows: https://github.com/MMX-World/mmx-plotter/
 
 It will show the following output at the beginning to confirm the new plot format (from testnet3 onwards):
 ```
@@ -98,6 +101,8 @@ To add a plot directory add the path to `plot_dirs` array in `config/local/Harve
 }
 ```
 Directories are searched recursively by default. To disable recursive search you can set `recursive_search` to `false` in `Harvester.json`.
+
+For the above reason, avoid adding a root directory (e.g. H:\). Instead, make a folder and place all your plots in there (e.g. H:\MMX Plots\).
 
 ## Running a Node
 
