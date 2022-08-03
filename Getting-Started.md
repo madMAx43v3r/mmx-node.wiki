@@ -75,7 +75,7 @@ mmx wallet keys [-j index]
 
 The node needs to be running for this command to work. (`-j` to specify the index of a non-default wallet)
 
-Note: The node does not need to be running during plotting (or even connected to the internet).
+Note: During plotting, the node does not need to be running (the plotter doesn't even need internet connection).
 
 Then use the latest version of my plotter and add the parameter "-x 11337".
 For Linux:   https://github.com/madMAx43v3r/chia-plotter/
