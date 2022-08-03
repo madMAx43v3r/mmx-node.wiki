@@ -93,8 +93,8 @@ yay -S nvidia-390xx-dkms nvidia-390xx-utils opencl-nvidia-390xx
 
 ## AVX2 Optimizations
 
-VDF verification is now optimized for CPUs that support AVX2. AVX2 acceleration is automatic when starting a node.
+VDF verification is now optimized for CPUs that support AVX2 and acceleration is done automatically when starting a node.
 
-To disable VDF verification done on GPU with OpenCL, run `./run_node.sh --Node.opencl_device -1` when running your node.
+To disable VDF verification done on GPU with OpenCL and force the CPU to do it, run `./run_node.sh --Node.opencl_device -1` when running your node.
 
 Or for a more permanent solution, edit your Node.json file in ~/config/local/ and set `opencl_device` value to -1.
