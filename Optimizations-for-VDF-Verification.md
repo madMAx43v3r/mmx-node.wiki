@@ -43,6 +43,8 @@ Download installer (with `wget`) from `https://repo.radeon.com/amdgpu-install/la
 
 Change directory to the Download folder and install with `sudo dpkg -i amdgpu-install*.deb`
 
+`sudo apt install rocm-opencl`
+
 Follow on-screen instructions and then run:
 ```
 sudo apt update
