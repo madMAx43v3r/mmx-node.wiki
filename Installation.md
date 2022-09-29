@@ -61,6 +61,7 @@ If you suspect some files might not build properly or if you want to recompile, 
 ./clean_all.sh
 ./update.sh
 ```
+This is needed when updating system packages for example.
 
 ### Windows via WSL
 
