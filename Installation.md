@@ -54,7 +54,7 @@ rm NETWORK
 ./update.sh
 ```
 
-## Rebuilding
+### Rebuilding
 
 If you suspect some files might not build properly or if you want to recompile, stop the node then run:
 ```
