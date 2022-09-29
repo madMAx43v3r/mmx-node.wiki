@@ -14,17 +14,17 @@ The file name argument is optional, by default it is `wallet.dat`, which is alre
 
 To use more wallets add the paths to `key_files` array in `config/local/Wallet.json`.
 
-To create a wallet with a known seed value:
+To create a wallet with a known mnemonic seed:
 ```
-mmx wallet create <seed> [-f filename]
+mmx wallet create --mnemonic word1 word2 ... [-f filename]
 ```
 
-To get the seed value from a wallet (with Node already running):
+To get the mnemonic seed from a wallet (with Node already running):
 ```
 mmx wallet get seed [-j index]
 ```
 
-Note: A Node / Farmer restart is needed for the farmer to pick up a new wallet.
+Note: A Node / Wallet restart is needed to pick up a new wallet.
 
 Note: Alternatively you can create a wallet in the GUI now: http://localhost:11380/gui/#/wallet/create
 
@@ -60,11 +60,10 @@ Create / Edit file `config/local/Router.json`:
 }
 ```
 
-#### Disable Timelord
+#### Enable Timelord
 ```
-echo false > config/local/timelord
+echo true > config/local/timelord
 ```
-If you have a slow CPU this is recommended and maybe even needed to stay in sync.
 
 ## Plotting
 
