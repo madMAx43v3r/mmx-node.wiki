@@ -19,7 +19,7 @@ To create a wallet with a known mnemonic seed:
 mmx wallet create --mnemonic word1 word2 ... [-f filename]
 ```
 
-To get the mnemonic seed from a wallet (with Node already running):
+To get the mnemonic seed from a wallet (with Node / Wallet already running):
 ```
 mmx wallet get seed [-j index]
 ```
