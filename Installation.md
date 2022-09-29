@@ -87,6 +87,6 @@ cd ../..
 ./make_devel.sh -DWITH_SECP256K1=1
 ```
 
-### Custom storage path
+## Custom storage path
 
 To change the storage path for everything you can set environment variable `MMX_HOME` to `/your/path/` (trailing slash required). By default the current directory is used, ie. `mmx-node`.
