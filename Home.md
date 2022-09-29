@@ -4,9 +4,9 @@ Main features are:
 - High performance code (1000 transactions per second or more)
 - Custom high-level VM for smart contracts (similar to JavaScript)
 - Variable supply (block reward scales with netspace, but also capped by TX fees)
-- Consistent block times (created every 8 seconds)
+- Consistent block times (created every 10 seconds)
 - Native token and NFT support (atomic swaps with standard transactions)
-- Non-interactive offers for off- and on-chain trading (like in Chia)
+- Smart contract offers for on-chain trading
 - Energy efficient Proof of Space (same as Chia)
 - Standard ECDSA signatures for seamless integration (same as Bitcoin)
 
@@ -16,7 +16,7 @@ Variable supply will stabilize the price, one of the key properties of any curre
 
 Thanks to an efficient implementation, it will provide low transaction fees, even at high throughput.
 
-Launch of mainnet is planned for Q4 2022. Currently _testnet6_ is running. Coins farmed on testnet are _not worth anything_, now or in the future.
+Launch of mainnet is planned for end of Q4 2022. Currently _testnet7_ is running. Coins farmed on testnet are _not worth anything_, now or in the future.
 
 See `#mmx-news` and `#mmx-general` on discord: https://discord.gg/BswFhNkMzY
 
