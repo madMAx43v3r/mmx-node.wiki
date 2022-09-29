@@ -14,6 +14,11 @@ The file name argument is optional, by default it is `wallet.dat`, which is alre
 
 To use more wallets add the paths to `key_files` array in `config/local/Wallet.json`.
 
+To create a wallet with a known seed hash:
+```
+mmx wallet create <seed_hash> [-f filename]
+```
+
 To create a wallet with a known mnemonic seed:
 ```
 mmx wallet create --mnemonic word1 word2 ... [-f filename]
