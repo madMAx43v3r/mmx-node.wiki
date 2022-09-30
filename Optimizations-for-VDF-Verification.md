@@ -73,6 +73,8 @@ Windows: https://google.com/search?q=amd+graphics+driver+download
 
 Install Nvidia drivers.
 
+There's an issue on Windows Laptops which requires a config file `config/local/opencl/platform` with contents `NVIDIA CUDA` to make it detect the GPU (`opencl_device` should be 0 in this case as well).
+
 ### Ubuntu
 
 ```
