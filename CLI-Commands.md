@@ -48,7 +48,7 @@ To force a re-sync: `mmx node sync`
 
 To get connected peers: `mmx node get peers`
 
-## Farmer CLIFarmer CLI
+## Farmer CLI
 To check on the farm: `mmx farm info`
 
 To add plot directories: `mmx farm add <dir>`
