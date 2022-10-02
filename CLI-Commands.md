@@ -48,15 +48,15 @@ To force a re-sync: `mmx node sync`
 
 To get connected peers: `mmx node get peers`
 
-## Farmer CLI
+## Farmer CLIFarmer CLI
 To check on the farm: `mmx farm info`
 
-To get total space in bytes: `mmx farm get space`
+To add plot directories: `mmx farm add <dir>`
+
+To remove plot directories: `mmx farm remove <dir>`
 
 To show plot directories: `mmx farm get dirs`
 
-To add a plot directory: `mmx farm add <dir>`
-
-To remove a plot directory: `mmx farm remove <dir>`
+To get total space in bytes: `mmx farm get space`
 
 To reload plots: `mmx farm reload`
