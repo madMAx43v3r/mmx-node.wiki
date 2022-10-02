@@ -55,4 +55,8 @@ To get total space in bytes: `mmx farm get space`
 
 To show plot directories: `mmx farm get dirs`
 
+To add a plot directory: `mmx farm add <dir>`
+
+To remove a plot directory: `mmx farm remove <dir>`
+
 To reload plots: `mmx farm reload`
