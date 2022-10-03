@@ -22,9 +22,9 @@ To dump a transaction: `mmx node get tx <txid>`
 
 To dump a contract: `mmx node get contract <address>`
 
-To get balance for an address: `mmx node get balance <address> [-x <currency>]`
+To get balance for an address: `mmx node get balance <address> -x <currency>`
 
-To get raw balance for an address: `mmx node get amount <address> [-x <currency>]`
+To get raw balance for an address: `mmx node get amount <address> -x <currency>`
 
 To dump a block: `mmx node get block <height>`
 
@@ -84,34 +84,34 @@ To transfer funds: `mmx wallet send <options>`
 	-t <destination address>
 	-x <currency>
 ```
-To withdraw funds from -s <source address>: `mmx wallet send_from`
+To withdraw funds: `mmx wallet send_from -s <source address>`
 
 To transfer an NFT, same as send with one satoshi: `mmx wallet transfer`
 
 To create an offer on the chain: `mmx wallet offer`
-	(-x / -z default MMX)
+```	(-x / -z default MMX)
 	-a <bid amount> -b <ask amount>
 	-x <bid currency> -z <ask currency>
-
+```
 To accept an offer: `mmx wallet accept <address>`
 
 To mint tokens: `mmx wallet mint`
-	-a <amount>
+```	-a <amount>
 	-t <destination>
 	-x <currency>
-
+```
 To deploy a contract: `mmx wallet deploy <file>`
 
 To mutate a contract: `mmx wallet mutate <function> <args>`
-	-x <contract>
-
+```	-x <contract>
+```
 To execute a smart contract function: `mmx wallet exec <function> <args>`
-	-x <contract>
-
+```	-x <contract>
+```
 To create a new wallet: `mmx wallet create <options>`
-	-f [file_name]
+```	-f [file_name]
 	-mnemonic [word1 word2 word3....]
-
+```
 To restore a wallet from a seed hash: `mmx wallet create [seed hash]`
 
 To show all wallets and their index: `mmx wallet accounts`
