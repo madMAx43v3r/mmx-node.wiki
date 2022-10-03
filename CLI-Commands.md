@@ -128,8 +128,8 @@ To lock a wallet if passphase enabled: `mmx wallet lock`
 
 To unlock a wallet with passphrase: `mmx wallet unlock`
 
-*To use a non-default wallet, specify -j <index> in combination with the above commands.
-<index> start at 0, which is the default.
+*To use a non-default wallet, specify `-j <index>` in combination with the above commands.
+`<index>` start at 0, which is the default.
 
 
 ## Farmer CLI
