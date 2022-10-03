@@ -79,11 +79,11 @@ To get the mnemonic seed words of a wallet: `mmx wallet get seed`
 To show wallet activity for last N heights: `mmx wallet log -N`
 
 To transfer funds: `mmx wallet send <options>`
-	-a <amount to send, 1.23>
+```	-a <amount to send, 1.23>
 	-r <tx fee multiplier>
 	-t <destination address>
 	-x <currency>
-
+```
 To withdraw funds from -s <source address>: `mmx wallet send_from`
 
 To transfer an NFT, same as send with one satoshi: `mmx wallet transfer`
