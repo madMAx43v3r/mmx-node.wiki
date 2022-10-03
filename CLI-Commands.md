@@ -82,8 +82,8 @@ To transfer funds: `mmx wallet send <options>`
 ```	-a <amount to send, 1.23>
 	-r <tx fee multiplier>
 	-t <destination address>
-	-x <currency>
-```
+	-x <currency>```
+
 To withdraw funds: `mmx wallet send_from -s <source address>`
 
 To transfer an NFT, same as send with one satoshi: `mmx wallet transfer`
@@ -91,27 +91,27 @@ To transfer an NFT, same as send with one satoshi: `mmx wallet transfer`
 To create an offer on the chain: `mmx wallet offer`
 ```	(-x / -z default MMX)
 	-a <bid amount> -b <ask amount>
-	-x <bid currency> -z <ask currency>
-```
+	-x <bid currency> -z <ask currency>```
+
 To accept an offer: `mmx wallet accept <address>`
 
 To mint tokens: `mmx wallet mint`
 ```	-a <amount>
 	-t <destination>
-	-x <currency>
-```
+	-x <currency>```
+
 To deploy a contract: `mmx wallet deploy <file>`
 
 To mutate a contract: `mmx wallet mutate <function> <args>`
-```	-x <contract>
-```
+```	-x <contract>```
+
 To execute a smart contract function: `mmx wallet exec <function> <args>`
-```	-x <contract>
-```
+```	-x <contract>```
+
 To create a new wallet: `mmx wallet create <options>`
 ```	-f [file_name]
-	-mnemonic [word1 word2 word3....]
-```
+	-mnemonic [word1 word2 word3....]```
+
 To restore a wallet from a seed hash: `mmx wallet create [seed hash]`
 
 To show all wallets and their index: `mmx wallet accounts`
