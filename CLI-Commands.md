@@ -8,6 +8,7 @@ For Windows: Use the shortcut in the start menu or manually run `mmx_cmd.cmd` fr
 
 To run any mmx commands (except mmx wallet create), the node needs to be running. See [Getting Started](https://github.com/madMAx43v3r/mmx-node/wiki/Getting-Started) to read on how to start it.
 
+
 ## Node CLI
 To check on the node: `mmx node info`
 
@@ -15,39 +16,115 @@ To check on the peers: `mmx node peers`
 
 To check on a transaction: `mmx node tx <txid>`
 
-To check the balance of an address: `mmx node balance <address>`
+To show current node height: `mmx node get height`
 
-To check the history of an address: `mmx node history <address> [since]`
+To dump a transaction: `mmx node get tx <txid>`
 
 To dump a contract: `mmx node get contract <address>`
 
-To dump a transaction: `mmx node get tx <txid>`
+To get balance for an address: `mmx node get balance <address> [-x <currency>]`
+
+To get raw balance for an address: `mmx node get amount <address> [-x <currency>]`
 
 To dump a block: `mmx node get block <height>`
 
 To dump a block header: `mmx node get header <height>`
 
-To force a re-sync: `mmx node sync`
+To show connected peers: `mmx node get peers`
 
-To get connected peers: `mmx node get peers`
+To show estimated netspace: `mmx node get netspace`
+
+To show circulating coin supply: `mmx node get supply`
+
+To call a smart contract const function: `mmx node call`
+
+To show smart contract state variables: `mmx node read`
+
+To dump all storage of a smart contract: `mmx node dump`
+
+To dump assembly code of a smart contract: `mmx node dump_code`
+
+To fetch a block from a peer: `mmx node fetch block <peer> <height>`
+
+To fetch a block header from a peer: `mmx node fetch header <peer> <height>`
+
+To check the balance of an address: `mmx node balance <address>`
+
+To check the history of an address: `mmx node history <address> [since]`
+
+To show all offers: `mmx node offers [open | closed]`
+
+To force a re-sync: `mmx node sync`
 
 
 ## Wallet CLI
-To check your balance: `mmx wallet show`
+To show everything in a wallet: `mmx wallet show`
 
-To show wallet activity: `mmx wallet log`
+To show wallet balances: `mmx wallet show balance`
 
-To send coins: `mmx wallet send -a 1.234 -t <address>`
+To show wallet contracts: `mmx wallet show contracts`
 
-To get a specific receiving address: `mmx wallet get address <index>`
+To show wallet offers: `mmx wallet show offers`
 
-To show wallet activity since height: `mmx wallet log <since>`
+To get a specific wallet address: `mmx wallet get address`
+
+To get a specific wallet balance: `mmx wallet get balance`
+
+To get a specific raw wallet balance: `mmx wallet get amount`
+
+To get a list of all contract addresses: `mmx wallet get contracts`
+
+To get the mnemonic seed words of a wallet: `mmx wallet get seed`
 
 To show wallet activity for last N heights: `mmx wallet log -N`
 
-To get the mnemonic seed words from a wallet: `mmx wallet get seed`
+To transfer funds: `mmx wallet send <options>`
+	-a <amount to send, 1.23>
+	-r <tx fee multiplier>
+	-t <destination address>
+	-x <currency>
 
-To use a non-default wallet specify `-j <index>` with above commands (at the end).
+To withdraw funds from -s <source address>: `mmx wallet send_from`
+
+To transfer an NFT, same as send with one satoshi: `mmx wallet transfer`
+
+To create an offer on the chain: `mmx wallet offer`
+	(-x / -z default MMX)
+	-a <bid amount> -b <ask amount>
+	-x <bid currency> -z <ask currency>
+
+To accept an offer: `mmx wallet accept <address>`
+
+To mint tokens: `mmx wallet mint`
+	-a <amount>
+	-t <destination>
+	-x <currency>
+
+To deploy a contract: `mmx wallet deploy <file>`
+
+To mutate a contract: `mmx wallet mutate <function> <args>`
+	-x <contract>
+
+To execute a smart contract function: `mmx wallet exec <function> <args>`
+	-x <contract>
+
+To create a new wallet: `mmx wallet create <options>`
+	-f [file_name]
+	-mnemonic [word1 word2 word3....]
+
+To restore a wallet from a seed hash: `mmx wallet create [seed hash]`
+
+To show all wallets and their index: `mmx wallet accounts`
+
+To get farmer / pool keys for plotting: `mmx wallet keys`
+
+To lock a wallet if passphase enabled: `mmx wallet lock`
+
+To unlock a wallet with passphrase: `mmx wallet unlock`
+
+*To use a non-default wallet, specify -j <index> in combination with the above commands.
+<index> start at 0, which is the default.
+
 
 ## Farmer CLI
 To check on the farm: `mmx farm info`
