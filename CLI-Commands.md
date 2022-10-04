@@ -22,9 +22,11 @@ To dump a transaction: `mmx node get tx <txid>`
 
 To dump a contract: `mmx node get contract <address>`
 
-To get balance for an address: `mmx node get balance <address> -x <currency>`
+To get balance for an address: `mmx node get balance <address> <options>
+```-x <currency>```
 
-To get raw balance for an address: `mmx node get amount <address> -x <currency>`
+To get raw balance for an address: `mmx node get amount <address> <options>
+```-x <currency>```
 
 To dump a block: `mmx node get block <height>`
 
@@ -50,7 +52,7 @@ To fetch a block header from a peer: `mmx node fetch header <peer> <height>`
 
 To check the balance of an address: `mmx node balance <address>`
 
-To check the history of an address: `mmx node history <address> [since]`
+To check the history of an address since a particlar block height: `mmx node history <address> <block_height>`
 
 To show all offers: `mmx node offers [open | closed]`
 
@@ -89,7 +91,7 @@ To withdraw funds: `mmx wallet send_from`
 ```
 	-s <source address>
 ```
-To transfer an NFT, same as send with one satoshi: `mmx wallet transfer`
+To transfer an NFT, same as sending with one satoshi: `mmx wallet transfer`
 
 To create an offer on the chain: `mmx wallet offer`
 ```
@@ -115,12 +117,11 @@ To execute a smart contract function: `mmx wallet exec <function> <args>`
 ```
 	-x <contract>
 ```
-To create a new wallet: `mmx wallet create <options>`
-```
-	-f [file_name]
-	-mnemonic [word1 word2 word3....]
-```
+To create a new wallet: `mmx wallet create -f [file_name]`
+
 To restore a wallet from a seed hash: `mmx wallet create [seed hash]`
+
+To restore a wallet from a set of 24 mnemonic words: `mmx wallet create --mnemonic [word1 word2 word3....]`
 
 To show all wallets and their index: `mmx wallet accounts`
 
