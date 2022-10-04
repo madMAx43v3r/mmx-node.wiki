@@ -85,8 +85,10 @@ To transfer funds: `mmx wallet send <options>`
 	-t <destination address>
 	-x <currency>
 ```
-To withdraw funds: `mmx wallet send_from -s <source address>`
-
+To withdraw funds: `mmx wallet send_from`
+```
+	-s <source address>
+```
 To transfer an NFT, same as send with one satoshi: `mmx wallet transfer`
 
 To create an offer on the chain: `mmx wallet offer`
