@@ -22,10 +22,10 @@ To dump a transaction: `mmx node get tx <txid>`
 
 To dump a contract: `mmx node get contract <address>`
 
-To get balance for an address: `mmx node get balance <address> <options>
+To get balance for an address: `mmx node get balance <address> <options>`
 ```-x <currency>```
 
-To get raw balance for an address: `mmx node get amount <address> <options>
+To get raw balance for an address: `mmx node get amount <address> <options>`
 ```-x <currency>```
 
 To dump a block: `mmx node get block <height>`
