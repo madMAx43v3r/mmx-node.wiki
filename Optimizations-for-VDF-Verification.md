@@ -1,5 +1,7 @@
 Using OpenCL is an optional (but highly recommended) feature for farming MMX. Offloading the verification of the VDF from the CPU to an OpenCL accelerated GPU (even an APU  with integrated GPU) can increase both performance and power efficiency.
 
+Example Hardware and times spreadsheet (go to current testnet tab): https://docs.google.com/spreadsheets/d/1NlK-dq7vCbX4NHzrOloyy4ylLW-fdXjuT8468__SF64/edit#gid=0
+
 **During initial blockchain sync, CPU usage will be very high in any case.**
 
 Once the blockchain is synced, you will see these lines:
