@@ -15,6 +15,7 @@ If OpenCL is not being utilized for VDF verification, you should see relatively 
 If you are running a Timelord (the default is OFF), you will see high CPU usage on at least 2 cores in any case, even if your GPU is used for verification.
 
 ## OpenCL for Intel iGPUs
+Intel iGPUs prior to 11th gen will most likely not be sufficient for mainnet.
 
 Ubuntu 20.04, 21.04
 ```
@@ -30,11 +31,7 @@ sudo apt install intel-opencl-icd
 
 If the above doesn't work, you can try installing the latest drivers: https://dgpu-docs.intel.com/installation-guides/ubuntu/ubuntu-focal.html
 
-For older Intel CPUs like `Ivy Bridge` or `Bay Trail` you need this package:
-```
-sudo apt install beignet-opencl-icd
-```
-(Note beignet performance is not ideal and most users report that it crashes during VDF verification)\
+
 Make sure your iGPU is not somehow disabled, like here for example: https://community.hetzner.com/tutorials/howto-enable-igpu
 
 ## OpenCL for AMD GPUs
