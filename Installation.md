@@ -21,9 +21,9 @@ Fedora Linux:
 yum install kernel-devel git cmake clinfo gcc gcc-c++ libsecp256k1-devel libsodium ocl-icd-devel opencl-headers opencl-utils ghc-zlib
 ```
 
-OpenCL provides faster and more efficient VDF verification using an integrated or dedicated GPU.
+OpenCL provides faster and more [efficient VDF verification](https://github.com/madMAx43v3r/mmx-node/wiki/Optimizations-for-VDF-Verification) using an integrated or dedicated GPU.
 
-A standard iGPU found in Intel CPUs with 192 shader cores is barely fast enough.
+A standard iGPU found in Intel CPUs with 192 shader cores is barely fast enough. Iris XE graphics found in 11th gen and newer iGPUs may be fast enough. for reference purposes only: 1165G7 with 96EU iGPU on a low power laptop can verify VDF in about 2s at 24m/s iterations VDF. This will vary based on number of EUs and chip TDP limits.
 
 If you dont have a fast quad core CPU (>3 GHz) or higher core count CPU, it is required to have a GPU with OpenCL support.
 
