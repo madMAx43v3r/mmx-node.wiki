@@ -18,7 +18,7 @@ sudo pacman -S base-devel git cmake zlib libsecp256k1 libsodium miniupnpc opencl
 
 Fedora Linux:
 ```
-yum install kernel-devel git cmake clinfo gcc gcc-c++ libsecp256k1-devel libsodium miniupnpc ocl-icd-devel opencl-headers opencl-utils ghc-zlib
+yum install kernel-devel git cmake clinfo gcc gcc-c++ libsecp256k1-devel libsodium miniupnpc-devel ocl-icd-devel opencl-headers opencl-utils ghc-zlib
 ```
 
 OpenCL provides faster and more [efficient VDF verification](https://github.com/madMAx43v3r/mmx-node/wiki/Optimizations-for-VDF-Verification) using an integrated or dedicated GPU.
