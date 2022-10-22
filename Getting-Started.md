@@ -155,8 +155,9 @@ screen -r node (to attach again)
 ### Recover from forking
 
 To re-sync starting from a specific height: `./run_node.sh --Node.replay_height <height>`.
+Or while running: `mmx node revert <height>`.
 This is needed if for some reason you forked from the network. Just subtract 500 or 1000 blocks from the current height you are stuck at.
-To re-sync from scratch delete `block_chain.dat` and `db` folder in `testnetX`.
+To re-sync from scratch delete `block_chain.dat` and `db` folder in `testnetX`, or run `mmx node revert 0`.
 
 ### Switching to latest testnet
 
