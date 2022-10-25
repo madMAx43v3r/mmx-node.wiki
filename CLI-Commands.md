@@ -62,6 +62,8 @@ To show all offers: `mmx node offers [open | closed]`
 
 To force a re-sync: `mmx node sync`
 
+To replay/revert to an **earlier** block height: `mmx node revert <height>`
+
 
 ## Wallet CLI
 To show everything in a wallet: `mmx wallet show`
