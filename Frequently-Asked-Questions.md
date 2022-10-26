@@ -126,14 +126,17 @@ In case of -n [count] != 1, you may press Ctrl-C for graceful termination after 
 or double press Ctrl-C to terminate immediately.
 
 Example:
+```
 ./chia_plot -f [insert your public farmer key here] -p [insert your pool key here] -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18
+```
 
 ### _How do I make the plotter log into a text file for each plot created?_
-At the end of the command, add 2>&1 | tee /home/user/desired_path/$(uuid).log;
+At the end of the command, add `2>&1 | tee /home/user/desired_path/$(uuid).log;`
 
 Example:
-
+```
 ./chia_plot -f [insert your public farmer key here] -p [insert your pool key here] -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18 2>&1 | tee /home/user/desired_path/(filename).log;
+```
 
 ### _What size plots are supported?_
 For testnet, k26 and higher.
