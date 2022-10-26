@@ -1,4 +1,3 @@
-# Frequently Asked Questions
 
 ### _When is mainnet launch?_
 Current latest estimate is Q1 2023.
@@ -332,6 +331,7 @@ If the file does not exist yet, you may create it by running `mmx wallet create 
 If you did not specify a filename, the default name `wallet.dat` will be used.
 
 If you have to create multiple wallets, be sure to edit your `/config/local/Wallet.json` file and enter your `wallet_name.dat` file under `"key_files+": []`
+
 **`mmx wallet create` is the only MMX command that does not need the node running in the background.**
 
 ### _I lost my wallet.dat file, can I recover it with my 64-character seed hash instead?_
