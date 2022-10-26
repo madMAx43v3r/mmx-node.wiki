@@ -10,7 +10,7 @@ The variable reward function is as follows:
 \
 `reward = max(max(difficulty * const_factor, min_reward), TX fees)`.
 \
-Where `min_reward` and `const_factor` are fixed at launch. This means that when a farmer wins a block, the reward they receive will be the highest one of three values: the minimum allowable farmer reward (set by min reward), the calculated farmer reward (based on netspace/difficulty), or the transaction fees for that block. If transaction fees are higher than farmer reward, no new coins are created, thus restricting coin supply and increasing coin price. This coin price increase will draw in new netspace which will increase the calculated reward until it is above the transaction fees, creating new coins to increase supply and thus stabilizing the price back downwards. There is no limit on coins produced, and instead the value of the coin will depend on cost to farm as well as actual use of the coin.
+Where `min_reward` and `const_factor` are fixed at launch. This means that when a farmer wins a block, the reward they receive will be the highest one of three values: the minimum block reward (0.25 MMX), the calculated farmer reward based on total netspace, or the transaction fees for that block. If transaction fees are higher than farmer reward, no new coins are created, thus restricting coin supply. There is no limit on coins produced, and instead the value of the coin will depend on cost to farm as well as actual use of the coin.
 
 ### _How many MMX coins do I get per block reward?_
 It depends on the total netspace. 
