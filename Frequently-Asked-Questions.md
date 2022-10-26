@@ -172,10 +172,13 @@ No, plotting uses your CPU and disk I/O. However, you can utilize your GPU to he
 
 ### _What kind of GPU is supported for verifying the VDF? What's the minimum required/recommended GPU for VDF verifications?_
 Nvidia's GT1030 is affordable, power efficient and does VDF verifications in < 2 seconds, while the GTX1650 does it in ~1 second. For best results, devices which support OpenCL 1.2 are recommended. It has been demonstrated that OpenCL 1.1 devices can verify VDFs, but performance is significantly lower than cards even 1 generation newer, and the additional requirement of installing specific drivers to support the older cards can be challenging, depending on the operating system used. For a list of supported GPUs, please see:
+
 https://docs.google.com/spreadsheets/d/1LqyZut0JBwQpbCBnh73fPXkT-1WbCYoXVnIbf6jeyac/
 
 ### _My node is showing `VDF verification took longer than recommended: x.xxx sec` or `[Node] WARN: VDF verification took longer than block interval, unable to keep sync!`. What is wrong?_
-Verification times below 3 sec is good, whereas anything > 5 seconds is bad. If your VDF verification, either done by the CPU or GPU, took more than 5 seconds, then you will get this warning message. Upgrading your CPU or GPU is strongly recommended. To see a list of  VDF times from popular GPUs, please see: https://docs.google.com/spreadsheets/d/1NlK-dq7vCbX4NHzrOloyy4ylLW-fdXjuT8468__SF64/
+Verification times below 3 sec is good, whereas anything > 5 seconds is bad. If your VDF verification, either done by the CPU or GPU, took more than 5 seconds, then you will get this warning message. Upgrading your CPU or GPU is strongly recommended. To see a list of  VDF times from popular GPUs, please see:
+
+https://docs.google.com/spreadsheets/d/1NlK-dq7vCbX4NHzrOloyy4ylLW-fdXjuT8468__SF64/
 
 ### _How do I get OpenCL to do VDF verifications?_
 https://github.com/madMAx43v3r/mmx-node/wiki/Using-OpenCL-for-VDF-Verification
@@ -183,10 +186,14 @@ https://github.com/madMAx43v3r/mmx-node/wiki/Using-OpenCL-for-VDF-Verification
 ### _How do I know if I have installed and set up OpenCL drivers correctly?_
 Run clinfo in the command line. If it's showing at least 1 platform, it should work properly.
 For Windows, download proprietary clinfo utility from:
+
 https://opencl.gpuinfo.org/download.php
 
 ### _I have an Intel/AMD CPU that come with an iGPU and another discrete GPU installed. MMX can use the iGPU to do OpenCL VDF, but not with the discrete GPU. How can I use the discrete GPU to do OpenCL VDF?_
-First, install the drivers for the discrete GPU. Use clinfo for Linux or for Windows, download clinfo utility here https://opencl.gpuinfo.org/download.php
+First, install the drivers for the discrete GPU. Use clinfo for Linux or for Windows, download clinfo utility here:
+
+https://opencl.gpuinfo.org/download.php
+
 Perform OpenCL hardware diagnostic/info tool and get `cl_platform_name`
 
 Then run the node with the GPU you want OpenCL to be done with:
@@ -208,27 +215,31 @@ If you want to force use your CPU to do VDFs, while having a GPU installed in yo
 `./run_node.sh --Node.opencl_device -1`
 
 ### _How do I know if MMX is using my GPU to do VDFs?_
-Start a node, look for this line: [Node] INFO: Using OpenCL GPU device [0] GeForce RTX 3070 Ti (total of 1 found)
-If you have more than 1 GPU, please select accordingly in file /config/local/Node.json.
+Start a node, look for this line:
+
+[Node] INFO: Using OpenCL GPU device [0] GeForce RTX 3070 Ti (total of 1 found)
+
+If you have more than 1 GPU, please select accordingly in file `/config/local/Node.json`.
 
 ### _I have installed and set up OpenCL drivers correctly, yet MMX only uses my CPU. What is wrong?_
 VDF verification is done every 10 seconds and only for the latest block height. Syncing still uses the CPU.
 
 
-# Node
+## Node
 
 ### _Okay I have synced up to the latest blockchain height and I still see high CPU usage and some GPU?_
 Please check that there are no background processes and you are not running the timelord.
 
 ### _The timelord is taking a huge chunk of my CPU usage, how do I disable it?_
 Create a file named `timelord` (with lower case t) in `/config/local/`. Open the file in text editor and type "false". Alternatively you can run "echo false > config/local/timelord" and then restart the node.
+
 For Windows, put the file in `C:\Users\name\.mmx\config\local\`
 
 Whatever you do, NEVER edit config/json files in program files. Do it in `%userprofile%/.mmx/local/config/`
 Also, never edit .cmd files in program files, create your own somewhere else.
 
-### _I tried to run one of the `mmx .....` commands and I'm getting `[Proxy] WARN: connect() failed with: 10061 (localhost:11331)` error. What's wrong?
-Anytime a `mmx .....` command is run, you need to `source ./active.sh` inside the `mmx-node` directory and running the node. Activating outside the `mmx-node` directory doesn't work.
+### _I tried to run one of the `mmx ....` commands and I'm getting `[Proxy] WARN: connect() failed with: 10061 (localhost:11331)` error. What's wrong?
+Anytime a `mmx ....` command is run, you need to `source ./active.sh` inside the `mmx-node` directory and running the node. Activating outside the `mmx-node` directory doesn't work.
 
 ### _Where can I find a list of CLI commands for MMX node?_
 https://github.com/madMAx43v3r/mmx-node/wiki/CLI-Commands
@@ -237,6 +248,7 @@ https://github.com/madMAx43v3r/mmx-node/wiki/CLI-Commands
 Run `mmx node revert [height]` while the node is running. The height should be about 1000 blocks before the node gets stuck.
 If you're currently not running the node, use this command instead:
 `./run_node.sh --Node.replay_height [height]`
+
 For Windows: `mmx_node.exe --Node.replay_height [height]`
 
 ### _I copied the `block_chain.dat` file from another machine and now my node is saying I have forked from the network and there is no way of recovering/syncing to the current height. Or I suspect my database is corrupted. How can I fix this?_
@@ -248,7 +260,7 @@ Stop the node, then delete the db folder and `block_chain.dat`and restart node. 
 ### _I've just started plotting. Can I farm my plotted space right away? How do I add my plots so the harvester reads my plots properly?_
 Yes. Explore your `mmx-node/config/local/` folder and open `Harvester.json` file with a text editor.
 Follow the syntax below. Note that spacing is also important for it to work properly.
-
+```
 {
   "reload_interval": 3600,
   "farm_virtual_plots": true,
@@ -261,11 +273,12 @@ Follow the syntax below. Note that spacing is also important for it to work prop
     "/mnt/Seagate42/MMXPlots/"
   ]
 }
-
+```
 You may also put everything on 1 line if it helps you to see all the plot drives/folders.
 
-    "plot_dirs": ["D:/", "E:/", "F:/", "G:/", "H:/", "I:/", "J:/", "K:/", "L:/"]
-
+```
+"plot_dirs": ["D:/", "E:/", "F:/", "G:/", "H:/", "I:/", "J:/", "K:/", "L:/"]
+```
 Since testnet6, backward slash "`\`" is no longer working so forward slash "`/`" must be used.
 It's a good practice to put your MMX plots inside a folder, and not at some root path ("E:/") because if recursive search is accidentally turned on, the harvester will also look for plots in `.Trash`, `lost+found` or `$Recycle.Bin` and that'll cause some warning/error messages.
 Note that the last line does not end with a ,
@@ -274,11 +287,12 @@ Note that the last line does not end with a ,
 You don't have to. But if you have fast internet connection and feel like helping out the network by allowing incoming connections, you can enable port forwarding on TCP 12337 for testnet7 and TCP 12338 for testnet8.
 
 ### _How do I upgrade to a newer testnet?_
+```
 cd into your ~/mmx-node/
 rm NETWORK
 ./clean_all.sh (optional)
 ./update.sh
-
+```
 ### _My setup is a complicated mix of several computers, where I run a full node on 1 computer and a few remote harvesters. How do I set them up?_
 https://github.com/madMAx43v3r/mmx-node/wiki/Remote-Services
 
