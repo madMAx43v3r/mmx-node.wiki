@@ -73,10 +73,10 @@ For poolkey and farmerkey, see output of `mmx wallet keys`.
 
 In order to do this, first you have to create a wallet. (See below how to create a wallet)
 
-To plot for pools, specify <contract address> with -c instead of <poolkey> with -p.
+To plot for pools, specify [contract address] with -c instead of [poolkey] with -p.
 
-For k32 plot size, <tmpdir> needs about 220 GiB space and it will handle about 25% of all writes.
-<tmpdir2> needs about 110 GiB space and ideally is a RAM drive - it will handle about 75% of all writes.
+For k32 plot size, [tmpdir] needs about 220 GiB space and it will handle about 25% of all writes.
+[tmpdir2] needs about 110 GiB space and ideally is a RAM drive - it will handle about 75% of all writes.
 Combined (tmpdir + tmpdir2) peak disk usage is less than 256 GiB.
 In case of <count> != 1, you may press Ctrl-C for graceful termination after current plot is finished,
 or double press Ctrl-C to terminate immediately.
@@ -98,11 +98,11 @@ Usage:
 
   -t, --tmpdir arg	Temporary directory, needs ~220 GiB (default = $PWD)
 
-  -2, --tmpdir2 arg	Temporary directory 2, needs ~110 GiB [RAM] (default = <tmpdir>)
+  -2, --tmpdir2 arg	Temporary directory 2, needs ~110 GiB [RAM] (default = [tmpdir])
 
-  -d, --finaldir arg	Final directory to copy plot in parallel (default = <tmpdir>)
+  -d, --finaldir arg	Final directory to copy plot in parallel (default = [tmpdir])
 
-  -s, --stagedir arg	Stage directory to write plot file (default = <tmpdir>)
+  -s, --stagedir arg	Stage directory to write plot file (default = [tmpdir])
 
   -w, --waitforcopy	Wait for copy to start next plot
 
@@ -125,21 +125,23 @@ Usage:
       --help		Print help
 
 Example:
-./chia_plot -f [insert your public farmer key here] -p <insert your pool key here> -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18
+./chia_plot -f [insert your public farmer key here] -p [insert your pool key here] -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18
 
 ### _How do I make the plotter log into a text file for each plot created?_
 At the end of the command, add 2>&1 | tee /home/user/desired_path/$(uuid).log;
 
 Example:
 
-./chia_plot -f [insert your public farmer key here] -p <insert your pool key here> -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18 2>&1 | tee /home/user/desired_path/(filename).log;
+./chia_plot -f [insert your public farmer key here] -p [insert your pool key here] -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18 2>&1 | tee /home/user/desired_path/(filename).log;
 
 ### _What size plots are supported?_
 For testnet, you can make a minimum of k26 plots.
+
 For mainnet, a minimum of k30 plots will be good for 3 years, k31 plots will be good for 6 years and so on.
 
 ### _What are the benefits of plotting and farming higher k sizes?_
 A single k31 plot has roughly the size of two k30 plots. It is also twice as likely to find a proof. However, as seen above, plotting a higher k size also requires higher allocation of resources (temp space) and longer plotting time. For a small farm with a total number of plots less than 10000, plotting k30 plots is fine. For a large farm, it is better to plot higher k size plot to minimize the look-up time for finding proofs at every block height.
+
 Lookup times of < 1 sec is considered good and  < 3 sec is acceptable, whereas anything higher than 5 seconds risk losing block rewards.
 
 ### _Can I use RAMdisk to make plots?_
