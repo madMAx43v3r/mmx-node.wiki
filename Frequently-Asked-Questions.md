@@ -234,8 +234,8 @@ Create a file named `timelord` (with lower case t) in `/config/local/`. Open the
 
 For Windows, put the file in `C:\Users\name\.mmx\config\local\`
 
-Whatever you do, NEVER edit config/json files in program files. Do it in `%userprofile%/.mmx/local/config/`
-Also, never edit .cmd files in program files, create your own somewhere else.
+**Whatever you do, NEVER edit config/json files in program files. Do it in `%userprofile%/.mmx/local/config/`
+Also, never edit .cmd files in program files, create your own somewhere else.**
 
 ### _I tried to run one of the `mmx ....` commands and I'm getting `[Proxy] WARN: connect() failed with: 10061 (localhost:11331)` error. What's wrong?
 Anytime a `mmx ....` command is run, you need to `source ./active.sh` inside the `mmx-node` directory and running the node. Activating outside the `mmx-node` directory doesn't work.
@@ -324,7 +324,7 @@ Make sure that your wallet file is named `wallet.dat` and not `wallet_xxxxx.dat`
 
 For Linux, it's `~/mmx-node/`
 
-For Windows, it's `C:\Users\limsandy\.mmx\`
+For Windows, it's `C:\Users\name\.mmx\`
 
 If the file does not exist yet, you may create it by running `mmx wallet create -f [filename.dat]`
 
@@ -341,11 +341,13 @@ For Windows users, run the command from the shortcut placed in the start menu.
 
 ### _Is it true that the seed hash will be replaced with 24 mnemonic words instead? How can I get them if I had an old wallet created before testnet7?_
 Yes, once your node properly loads your wallet.dat, you can run `mmx wallet get seed` to show your 24 mnemonic seed words.
+
 In the future, you can even generate your wallet.dat file with `mmx wallet create --mnemonic word1 word2 word3 .....`
 
 ### _So I have setup everything right, my farmer is working, my plots are passing the filter. I have a large % of the netspace and I have farmed for days but I haven't won any MMX coins. What's wrong?_
 
 **Realize that with the same seed hash, your wallet address has changed for testnet7.**
+
 If you have set your farming reward sent to a cold wallet, you need to check that you still have proper access to the old wallet, or update the reward address to a new one. You can check your farmer reward address in `Farmer.json` file in `/config/local/`.
 
 If you currently have that set to point to `null` address, it's going to send reward to your default/hot wallet.
