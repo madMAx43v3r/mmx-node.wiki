@@ -301,7 +301,9 @@ https://github.com/madMAx43v3r/mmx-node/wiki/Remote-Services
 
 ### _How do I access the web GUI?_
 Since testnet6, webGUI requires login. For now, the password is randomly generated and can be accessed from your MMX home directory. In order to access the web GUI, your node needs to be running (not necessarily synced).
+
 For Windows, it's usually located at `C:\Users\name\.mmx\PASSWD` (open with notepad or text editor)
+
 For Linux, it's usually located at `~/mmx-node/PASSWD` (cat or nano into the file)
 
 **If somehow the password you copied is wrong, you might have to generate a new one.**
@@ -309,6 +311,7 @@ Delete your PASSWD file in `/config/local/` and restart your node.
 
 ### _I've got some remote farmer/harvester setup. How do I access web GUI to my main node?_
 Create a `HttpServer.json` file in your `/config/local/` folder and put `{"host": "0.0.0.0"}` in it.
+
 Then `[MMX-node-IP]:11380/gui/#/` should work.
 
 Option #2:
@@ -319,15 +322,21 @@ https://github.com/madMAx43v3r/mmx-node/wiki/Remote-Services#remote-connections-
 
 ### _I start my node and it showed warnings that it cannot find my wallet. How do I create a wallet?_
 Make sure that your wallet file is named `wallet.dat` and not `wallet_xxxxx.dat` and that it's placed in the right folder.
+
 For Linux, it's `~/mmx-node/`
+
 For Windows, it's `C:\Users\limsandy\.mmx\`
+
 If the file does not exist yet, you may create it by running `mmx wallet create -f [filename.dat]`
+
 If you did not specify a filename, the default name `wallet.dat` will be used.
+
 If you have to create multiple wallets, be sure to edit your `/config/local/Wallet.json` file and enter your `wallet_name.dat` file under `"key_files+": []`
 **`mmx wallet create` is the only MMX command that does not need the node running in the background.**
 
 ### _I lost my wallet.dat file, can I recover it with my 64-character seed hash instead?_
 Yes. Run `mmx wallet create [seed hash]`. You might have to cd into the /mmx-node/ folder and run `source ./activate.sh`
+
 For Windows users, run the command from the shortcut placed in the start menu.
 
 ### _Is it true that the seed hash will be replaced with 24 mnemonic words instead? How can I get them if I had an old wallet created before testnet7?_
@@ -338,6 +347,7 @@ In the future, you can even generate your wallet.dat file with `mmx wallet creat
 
 **Realize that with the same seed hash, your wallet address has changed for testnet7.**
 If you have set your farming reward sent to a cold wallet, you need to check that you still have proper access to the old wallet, or update the reward address to a new one. You can check your farmer reward address in `Farmer.json` file in `/config/local/`.
+
 If you currently have that set to point to `null` address, it's going to send reward to your default/hot wallet.
 
 
@@ -348,10 +358,12 @@ Virtual Plot is implemented to further increase efficiency/lower electricity use
 
 ### _How do I stake my MMX/make VP?_
 Go to the webGUI > Wallet > Contracts. Under "Contract Type", select mmx.contract.VirtualPlot and click create. Make sure the VP is tied to your public farmer key.
+
 Once the contract is created, you can then deposit your desired amount of MMX into the contract to stake VP. Your non-refundable MMX will be locked for 4 years.
+
 If you've done it correctly, restart your node (or `mmx farm reload`) and the harvester will report something like this:
 
-Harvester    Loaded 3 (physical) plots, 1 virtual plots, 0.0767306 TB total, 19.94 MMX total, took 2.341 sec
+`Harvester    Loaded 3 (physical) plots, 1 virtual plots, 0.0767306 TB total, 19.94 MMX total, took 2.341 sec`
 
 ### _So I have deposited all my MMX into my VP contract. Can I shutdown my node and expect lots of MMX in a year?_
 No. VP still needs to be farmed like regular plot.
@@ -361,6 +373,9 @@ No. VP still needs to be farmed like regular plot.
 
 ### _I have the fastest CPU in the world. How do I run the timelord and how would I check/know that I am winning timelord rewards?_
 You can run the node with ./run_node.sh --timelord 1. Look for a line that says, "timelord = "true/false.
+
 For a more permanent solution, create a file in your /config/local/ folder and put "true/false" in there and nothing else.
+
 You should know if you're the fastest timelord in the network if your terminal/log says , "Broadcasting VDF for height XXXXX...."
+
 Then you'll be randomly rewarded 0.5 MMX (for testnet7) every ~256 blocks.
