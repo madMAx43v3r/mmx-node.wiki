@@ -1,6 +1,4 @@
-# MMX Blockchain
-
-## Frequently Asked Questions
+# Frequently Asked Questions
 
 ### _When is mainnet launch?_
 Current latest estimate is Q1 2023.
@@ -31,7 +29,7 @@ Yes. Since testnet3 onwards, all plots that were made with the latest release of
 ### _What kind of computer do I need to run MMX operations?_
 To make MMX plots, you need a computer with many fast cores/threads and high disk I/O. Some users use NVME SSDs to plot, some advanced users have even replaced NVME SSDs with RAM disk. (See below)
 
-To farm plotted MMX plots, you only need a computer with 4GB RAM and a decently fast CPU, like a dual-core Pentium or even Celeron. Most CPUs from 2015+ can run MMX farmer/node and use iGPU to do VDF verification using OpenCL.
+To farm plotted MMX plots, you only need a computer with 4GB RAM and a decently fast CPU, like a dual-core Pentium or even Celeron. Most CPUs from 2015+ can run MMX harvester. Each node is required to verify VDF. In a local area network, you can run multiple harvester machines and only 1 node.
 
 ### _What is VDF and why do we need to do it as a farmer?_
 A Verifiable Delay Function, is the Proof of Time part in Proof of Space and Time. It is referred to as a proof that a sequential function was executed a certain number of times.
@@ -53,7 +51,7 @@ I'd say it depends on your goals, the netspace on mainnet and your space allocat
 https://docs.google.com/spreadsheets/d/1io9pQs4lQiGp3R0vszy9lF_cCNTmY32g5ECSlmFEjPE/
 
 
-# Plotting
+## Plotting
 
 ### _How do I get started? How do I make/create MMX plots?_
 There are 2 plotters available at this time of writing. The original and official madMAx plotter for Linux can be downloaded at:
@@ -119,9 +117,9 @@ Usage:
 
   -K, --rmulti2 arg	Thread multiplier for P2 (default = 1)
 
-      --version		Print version
+  --version		Print version
 
-      --help		Print help
+  --help		Print help
 
 In case of -n [count] != 1, you may press Ctrl-C for graceful termination after current plot is finished,
 or double press Ctrl-C to terminate immediately.
@@ -151,11 +149,11 @@ Yes, here is the following size requirements for different k sizes:
 ```
 	Temp1 (GiB)	Temp2 (GiB)	Combined Peak (GiB)	Final Plot size (GiB)
 
-k30	55		*27*		<  64			24
+k30	 55		 _27_		<   64			 24
 
-k31	110 		55		*123*			50
+k31	110 		 55		   _123_		 50
 
-k32	220		*110*		*247*			101
+k32	220		_110_		   _247_		101
 
 k33	440		249		<  512			209
 
@@ -167,23 +165,25 @@ k34	880		500		< 1024			430
 Yes, you can make NFT plots, but you cannot farm them yet. Any NFT plot created now, will not be valid for mainnet, because they will be on a different blockchain and therefore, different contract pool key.
 
 ### _Can I use my GPU to make plots?_
-No, plotting uses your CPU and disk I/O. However, you can utilize your GPU to help verify VDF (Verifiable Delay Function) at every block height. The full node can be run entirely without any GPU acceleration, but in most cases, using a GPU will be faster and more power efficient.
+No, plotting uses your CPU and disk I/O. However, you can utilize your GPU to help verify VDF at every block height. The full node can be run entirely without any GPU acceleration, but in most cases, using a GPU will be faster and more power efficient.
 
 
-# VDF Verifications
+## VDF Verifications
 
 ### _What kind of GPU is supported for verifying the VDF? What's the minimum required/recommended GPU for VDF verifications?_
-Nvidia's GT1030 is affordable, power efficient and does VDF verifications in < 2 seconds, while the GTX1650 does it in ~1 second. For best results, devices which support OpenCL 1.2 are recommended. It has been demonstrated that OpenCL 1.1 devices can verify VDFs, but performance is significantly lower than cards even 1 generation newer, and the additional requirement of installing specific drivers to support the older cards can be challenging, depending on the operating system used. For a list of supported GPUs, please see https://docs.google.com/spreadsheets/d/1LqyZut0JBwQpbCBnh73fPXkT-1WbCYoXVnIbf6jeyac/
+Nvidia's GT1030 is affordable, power efficient and does VDF verifications in < 2 seconds, while the GTX1650 does it in ~1 second. For best results, devices which support OpenCL 1.2 are recommended. It has been demonstrated that OpenCL 1.1 devices can verify VDFs, but performance is significantly lower than cards even 1 generation newer, and the additional requirement of installing specific drivers to support the older cards can be challenging, depending on the operating system used. For a list of supported GPUs, please see:
+https://docs.google.com/spreadsheets/d/1LqyZut0JBwQpbCBnh73fPXkT-1WbCYoXVnIbf6jeyac/
 
 ### _My node is showing `VDF verification took longer than recommended: x.xxx sec` or `[Node] WARN: VDF verification took longer than block interval, unable to keep sync!`. What is wrong?_
-Verification times below 3 sec is good, whereas anything > 5 seconds is bad. If your VDF verification, either done by the CPU or GPU, took more than 5/10 seconds, then you will get this warning message. Upgrading your CPU or GPU is strongly recommended. To see a list of  VDF times from popular GPUs, please see: https://docs.google.com/spreadsheets/d/1NlK-dq7vCbX4NHzrOloyy4ylLW-fdXjuT8468__SF64/
+Verification times below 3 sec is good, whereas anything > 5 seconds is bad. If your VDF verification, either done by the CPU or GPU, took more than 5 seconds, then you will get this warning message. Upgrading your CPU or GPU is strongly recommended. To see a list of  VDF times from popular GPUs, please see: https://docs.google.com/spreadsheets/d/1NlK-dq7vCbX4NHzrOloyy4ylLW-fdXjuT8468__SF64/
 
 ### _How do I get OpenCL to do VDF verifications?_
 https://github.com/madMAx43v3r/mmx-node/wiki/Using-OpenCL-for-VDF-Verification
 
 ### _How do I know if I have installed and set up OpenCL drivers correctly?_
 Run clinfo in the command line. If it's showing at least 1 platform, it should work properly.
-For Windows, download proprietary clinfo utility from: https://opencl.gpuinfo.org/download.php
+For Windows, download proprietary clinfo utility from:
+https://opencl.gpuinfo.org/download.php
 
 ### _I have an Intel/AMD CPU that come with an iGPU and another discrete GPU installed. MMX can use the iGPU to do OpenCL VDF, but not with the discrete GPU. How can I use the discrete GPU to do OpenCL VDF?_
 First, install the drivers for the discrete GPU. Use clinfo for Linux or for Windows, download clinfo utility here https://opencl.gpuinfo.org/download.php
