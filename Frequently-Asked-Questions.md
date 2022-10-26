@@ -56,13 +56,23 @@ https://docs.google.com/spreadsheets/d/1io9pQs4lQiGp3R0vszy9lF_cCNTmY32g5ECSlmFE
 # Plotting
 
 ### _How do I get started? How do I make/create MMX plots?_
-There are 2 plotters available at this time of writing. The original and official madMAx plotter for Linux can be downloaded at: https://github.com/madMAx43v3r/chia-plotter/
+There are 2 plotters available at this time of writing. The original and official madMAx plotter for Linux can be downloaded at:
+https://github.com/madMAx43v3r/chia-plotter/
+
 For Windows, download the MMX node and use the built-in plotter from the GUI or command line.
-A modified/forked versions of Bladebit plotter are available to create MMX plots, though they are still in alpha/beta testing phase. The first one is in-RAM Linux-only, k32-only Bladebit alpha and maintained by Paspy: https://github.com/paspy/bladebit.git
-The second is Bladebit disk beta forked and maintained by zcomputerwiz: https://github.com/zcomputerwiz/bladebit/releases/
+
+A modified/forked versions of Bladebit plotter are available to create MMX plots, though they are still in alpha/beta testing phase. The first one is in-RAM Linux-only, k32-only Bladebit alpha and maintained by Paspy:
+
+https://github.com/paspy/bladebit.git
+
+The second is Bladebit disk beta forked and maintained by zcomputerwiz:
+
+https://github.com/zcomputerwiz/bladebit/releases/
 
 For poolkey and farmerkey, see output of `mmx wallet keys`.
+
 In order to do this, first you have to create a wallet. (See below how to create a wallet)
+
 To plot for pools, specify <contract address> with -c instead of <poolkey> with -p.
 
 For k32 plot size, <tmpdir> needs about 220 GiB space and it will handle about 25% of all writes.
@@ -75,34 +85,54 @@ Usage:
   chia_plot [OPTION...]
 
   -k, --size arg	K size (default = 32, k <= 32)
+
   -x, --port arg	Network port (default = 8444, chives = 9699, mmx = 11337)
+
   -n, --count arg	Number of plots to create (default = 1, -1 = infinite)
+
   -r, --threads arg	Number of threads (default = 4)
+
   -u, --buckets arg	Number of buckets (default = 256)
+
   -v, --buckets3 arg	Number of buckets for phase 3+4 (default = buckets)
+
   -t, --tmpdir arg	Temporary directory, needs ~220 GiB (default = $PWD)
+
   -2, --tmpdir2 arg	Temporary directory 2, needs ~110 GiB [RAM] (default = <tmpdir>)
+
   -d, --finaldir arg	Final directory to copy plot in parallel (default = <tmpdir>)
+
   -s, --stagedir arg	Stage directory to write plot file (default = <tmpdir>)
+
   -w, --waitforcopy	Wait for copy to start next plot
+
   -p, --poolkey arg	Pool Public Key (48 bytes)
+
   -c, --contract arg	Pool Contract Address (62 chars)
+
   -f, --farmerkey arg	Farmer Public Key (48 bytes)
+
   -G, --tmptoggle	Alternate tmpdir/tmpdir2 (default = false)
+
   -D, --directout	Create plot directly in finaldir (default = false)
+
   -Z, --unique		Make unique plot (default = false)
+
   -K, --rmulti2 arg	Thread multiplier for P2 (default = 1)
+
       --version		Print version
+
       --help		Print help
 
 Example:
-./chia_plot -f <insert your public farmer key here> -p <insert your pool key here> -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18
+./chia_plot -f [insert your public farmer key here] -p <insert your pool key here> -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18
 
 ### _How do I make the plotter log into a text file for each plot created?_
 At the end of the command, add 2>&1 | tee /home/user/desired_path/$(uuid).log;
 
 Example:
-./chia_plot -f <insert your public farmer key here> -p <insert your pool key here> -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18 2>&1 | tee /home/user/desired_path/(filename).log;
+
+./chia_plot -f [insert your public farmer key here] -p <insert your pool key here> -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18 2>&1 | tee /home/user/desired_path/(filename).log;
 
 ### _What size plots are supported?_
 For testnet, you can make a minimum of k26 plots.
@@ -311,3 +341,11 @@ You should know if you're the fastest timelord in the network if your terminal/l
 Then you'll be randomly rewarded 0.5 MMX (for testnet7) every ~256 blocks.
 
 
+
+***
+
+***
+
+***
+
+***
