@@ -69,17 +69,16 @@ The second is Bladebit disk beta forked and maintained by zcomputerwiz:
 
 https://github.com/zcomputerwiz/bladebit/releases/
 
-For poolkey and farmerkey, see output of `mmx wallet keys`.
+For -p [poolkey] and -f [farmerkey], see output of `mmx wallet keys`.
 
 In order to do this, first you have to create a wallet. (See below how to create a wallet)
 
-To plot for pools, specify [contract address] with -c instead of [poolkey] with -p.
+To plot for pools, specify -c [contract address] instead of -p [poolkey].
 
 For k32 plot size, [tmpdir] needs about 220 GiB space and it will handle about 25% of all writes.
 [tmpdir2] needs about 110 GiB space and ideally is a RAM drive - it will handle about 75% of all writes.
 Combined (tmpdir + tmpdir2) peak disk usage is less than 256 GiB.
-In case of <count> != 1, you may press Ctrl-C for graceful termination after current plot is finished,
-or double press Ctrl-C to terminate immediately.
+
 
 Usage:
   chia_plot [OPTION...]
@@ -124,6 +123,9 @@ Usage:
 
       --help		Print help
 
+In case of -n [count] != 1, you may press Ctrl-C for graceful termination after current plot is finished,
+or double press Ctrl-C to terminate immediately.
+
 Example:
 ./chia_plot -f [insert your public farmer key here] -p [insert your pool key here] -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18
 
@@ -146,13 +148,19 @@ Lookup times of < 1 sec is considered good and  < 3 sec is acceptable, whereas a
 
 ### _Can I use RAMdisk to make plots?_
 Yes, here is the following size requirements for different k sizes:
+```
 	Temp1 (GiB)	Temp2 (GiB)	Combined Peak (GiB)	Final Plot size (GiB)
-k30	55		*27*		<  64			24
-k31	110 		55		*123*			50
-k32	220		*110*		*247*			101
-k33	440		249		<  512			209
-k34	880		500		< 1024			430
 
+k30	55		*27*		<  64			24
+
+k31	110 		55		*123*			50
+
+k32	220		*110*		*247*			101
+
+k33	440		249		<  512			209
+
+k34	880		500		< 1024			430
+```
 **Note: The numbers above are just an approximation.**
 
 ### _Can I start making NFT plots now for MMX?_
@@ -226,10 +234,10 @@ Anytime a `mmx .....` command is run, you need to `source ./active.sh` inside th
 https://github.com/madMAx43v3r/mmx-node/wiki/CLI-Commands
 
 ### _I left my node running for several hours and when I came back, it's saying that I have forked from the network and there is no way of recovering/syncing to the current height. How can I fix this?_
-Run `mmx node revert <height>` while the node is running. The height should be about 1000 blocks before the node gets stuck.
+Run `mmx node revert [height]` while the node is running. The height should be about 1000 blocks before the node gets stuck.
 If you're currently not running the node, use this command instead:
-`./run_node.sh --Node.replay_height <height>`
-For Windows: `mmx_node.exe --Node.replay_height <height>`
+`./run_node.sh --Node.replay_height [height]`
+For Windows: `mmx_node.exe --Node.replay_height [height]`
 
 ### _I copied the `block_chain.dat` file from another machine and now my node is saying I have forked from the network and there is no way of recovering/syncing to the current height. Or I suspect my database is corrupted. How can I fix this?_
 Stop the node, then delete the db folder in testnetX/mainnet and restart node. Note that this will re-build the database and take some time.
@@ -255,7 +263,8 @@ Follow the syntax below. Note that spacing is also important for it to work prop
 }
 
 You may also put everything on 1 line if it helps you to see all the plot drives/folders.
-    "plot_dirs": ["D:/", "E:/", "F:/", "G:/", "H:/", "I:/", "J:/", "K:/", "L:/", "M:/", "N:/", "O:/", "P:/"]
+
+    "plot_dirs": ["D:/", "E:/", "F:/", "G:/", "H:/", "I:/", "J:/", "K:/", "L:/"]
 
 Since testnet6, backward slash "`\`" is no longer working so forward slash "`/`" must be used.
 It's a good practice to put your MMX plots inside a folder, and not at some root path ("E:/") because if recursive search is accidentally turned on, the harvester will also look for plots in `.Trash`, `lost+found` or `$Recycle.Bin` and that'll cause some warning/error messages.
@@ -298,13 +307,13 @@ https://github.com/madMAx43v3r/mmx-node/wiki/Remote-Services#remote-connections-
 Make sure that your wallet file is named `wallet.dat` and not `wallet_xxxxx.dat` and that it's placed in the right folder.
 For Linux, it's `~/mmx-node/`
 For Windows, it's `C:\Users\limsandy\.mmx\`
-If the file does not exist yet, you may create it by running `mmx wallet create -f <filename.dat>`
+If the file does not exist yet, you may create it by running `mmx wallet create -f [filename.dat]`
 If you did not specify a filename, the default name `wallet.dat` will be used.
 If you have to create multiple wallets, be sure to edit your `/config/local/Wallet.json` file and enter your `wallet_name.dat` file under `"key_files+": []`
 **`mmx wallet create` is the only MMX command that does not need the node running in the background.**
 
 ### _I lost my wallet.dat file, can I recover it with my 64-character seed hash instead?_
-Yes. Run `mmx wallet create <seed hash>`. You might have to cd into the /mmx-node/ folder and run `source ./activate.sh`
+Yes. Run `mmx wallet create [seed hash]`. You might have to cd into the /mmx-node/ folder and run `source ./activate.sh`
 For Windows users, run the command from the shortcut placed in the start menu.
 
 ### _Is it true that the seed hash will be replaced with 24 mnemonic words instead? How can I get them if I had an old wallet created before testnet7?_
@@ -341,13 +350,3 @@ You can run the node with ./run_node.sh --timelord 1. Look for a line that says,
 For a more permanent solution, create a file in your /config/local/ folder and put "true/false" in there and nothing else.
 You should know if you're the fastest timelord in the network if your terminal/log says , "Broadcasting VDF for height XXXXX...."
 Then you'll be randomly rewarded 0.5 MMX (for testnet7) every ~256 blocks.
-
-
-
-***
-
-***
-
-***
-
-***
