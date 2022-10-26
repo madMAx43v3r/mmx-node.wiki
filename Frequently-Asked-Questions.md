@@ -60,7 +60,7 @@ For Windows, download the MMX node and use the built-in plotter from the GUI or 
 
 A modified/forked versions of Bladebit plotter are available to create MMX plots, though they are still in alpha/beta testing phase. The first one is in-RAM Linux-only, k32-only Bladebit alpha and maintained by Paspy:
 
-https://github.com/paspy/bladebit.git
+https://github.com/paspy/bladebit/tree/mmx_support
 
 The second is Bladebit disk beta forked and maintained by zcomputerwiz:
 
