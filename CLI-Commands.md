@@ -93,7 +93,7 @@ To transfer funds: `mmx wallet send <options>`
 	-t <destination address>
 	-x <currency>
 ```
-To withdraw funds: `mmx wallet send_from`
+To withdraw funds from a contract: `mmx wallet send_from`
 ```
 	-s <source address>
 ```
