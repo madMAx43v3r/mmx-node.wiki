@@ -44,7 +44,7 @@ Function: This means it’s deterministic. Computing a VDF with an input x alway
 ### _Can I use Chia/Chives plots to farm MMX?_
 No. Like Chives, MMX is using unique plots to differentiate itself from Chia. If the value of the coin rises, additional netspace will be plotted, which will increase the production of new coins, which will re-balance the coin value in a feedback loop.
 
-### _I don't have a lot of free space that I can allocate for MMX plots. Is it worth to farm MMX is I only have xxx TB?_
+### _I don't have a lot of free space that I can allocate for MMX plots. Is it worth to farm MMX if I only have xxx TB?_
 I'd say it depends on your goals, the netspace on mainnet and your space allocation. But if you want to estimate your time to win MMX per day, you can use this calculator:
 
 https://docs.google.com/spreadsheets/d/1io9pQs4lQiGp3R0vszy9lF_cCNTmY32g5ECSlmFEjPE/
