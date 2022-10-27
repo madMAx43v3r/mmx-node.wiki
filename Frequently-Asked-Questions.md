@@ -12,6 +12,9 @@ The (simplified) variable reward function is as follows:
 \
 Where `min_reward` and `const_factor` are fixed at launch. This means that when a farmer wins a block, the reward they receive will be the highest one of three values: the minimum block reward (0.25 MMX), the calculated farmer reward based on total netspace, or the transaction fees for that block. If transaction fees are higher than farmer reward, no new coins are created, thus restricting coin supply. There is no limit on coins produced, and instead the value of the coin will depend on cost to farm as well as actual use of the coin.
 
+### _Is there any pre-farm?_
+No, but starting from testnet8, we incentivize farmers who participate, contribute and report bugs. For every block won, the reward address is recorded and will be paid a fixed 0.25 MMX at the genesis block in mainnet. This also applies for testnet9 and subsequent testnets before mainnet launch.
+
 ### _How many MMX coins do I get per block reward?_
 It depends on the total netspace:
 ```
@@ -19,6 +22,11 @@ Netspace        Reward
 < 250 PB	0.25 MMX
 > 250 PB	1.00 MMX / EB
 ```
+Don't forget to account for dev fees.
+
+### _Is there dev fees?_
+Yes. On mainnet, there will be a dev fee of 10%. Note that farmer reward = block reward + transaction fees for that block. If the block is won by a virtual plot, the farmer only gets transaction fees, no block reward.
+
 ### _How do you intend to prevent a replotting/grinding attack?_
 The replotting attack isn't so much an attack as it is an alternative way to provide proofs. Continuously replotting means using a very fast system to constantly make new plots that will always pass the filter, then dumping those plots out of memory when the next plot filter arrives. This would be the equivalent of having enough plots to always pass the plot filter. For a plot filter of 512, this means having 512 plots. While it could theoretically be possible to conduct such an attack with consumer hardware for k29 right now, it is not economically feasible to do so because it's much cheaper to buy storage for 512 plots. Passing the plot filter does not mean providing a successful proof and winning the block. To maintain MMX as proof of space and prevent it from turning into a proof of work grind, k30 will only be the minimum valid k-size for 3 years after mainnet launch, and k31 for 3 years beyond that and so on. In the event that technology advances faster than expected and grindable hardware is affordable sooner than expected, the plot filter can be reduced, thus lowering the number of "simulated" plots each fast plot is worth.
 
