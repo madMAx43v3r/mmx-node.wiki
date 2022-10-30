@@ -294,6 +294,9 @@ You may also put everything on 1 line if it helps you to see all the plot drives
 Backward slash "`\`" is not supported, so forward slash "`/`" must be used.
 Note that the last entry is not followed by a `,`
 
+### _My node returned `[Router] INFO: Broadcasting proof for height 65105 with score 25761`. Why did a plot with lower score eventually win that block?_
+The score is actually an indication of how close your plot has proofs for the challenge. The lower the score, the better the proof is.
+
 ### _Do I need to open some ports to allow MMX to communicate with other peers?_
 You don't have to. But if you have fast internet connection and feel like helping out the network by allowing incoming connections, you can enable port forwarding on TCP 12338 for testnet8.
 
@@ -322,10 +325,12 @@ For Linux, it's usually located at `~/mmx-node/PASSWD` (cat or nano into the fil
 **If somehow the password you copied is wrong, you might have to generate a new one.**
 Delete `config/local/passwd` file, run `./activate.sh` again and restart your node.
 
-### _I've got some remote farmer/harvester setup. How do I access web GUI to my main node?_
-Create a `HttpServer.json` file in your `config/local/` folder (if not already there) and put `{"host": "0.0.0.0"}` in it.
+### _I've got some remote farmer/harvester setup all in a LAN. How do I access web GUI to my main node?_
+Edit the `HttpServer.json` file in your `config/local/` folder (if not already there) and put `{"host": "0.0.0.0"}` in it.
 
-Then `[MMX-node-IP]:11380/gui/` should work.
+Then entering `[MMX-node-IP]:11380/gui/` in the URL bar of your browser should work.
+
+For example, `192.168.1.123:11380/gui/`
 
 Option #2:
 https://github.com/madMAx43v3r/mmx-node/wiki/Remote-Services#remote-connections-over-public-networks
