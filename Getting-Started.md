@@ -76,7 +76,7 @@ To have the blockchain and DB stored in a custom directory you can set environme
 ```
 export MMX_DATA=/mnt/mmx_data/
 ```
-A node restart is required. Optionally the previous `testnetX` folder can be copied to the new `MMX_DATA` path, to avoid having to sync from scratch again.
+A node restart is required. Optionally the previous `testnetX` folder can be copied to the new `MMX_DATA` path (after stopping the node), to avoid having to sync from scratch again.
 
 ## Plotting
 
