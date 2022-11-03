@@ -70,6 +70,14 @@ Create / Edit file `config/local/Router.json`:
 echo true > config/local/timelord
 ```
 
+#### Custom data directory
+
+To have the blockchain and DB stored in a custom directory you can set environment variable `MMX_DATA`:
+```
+export MMX_DATA=/mnt/mmx_data/
+```
+A node restart is required. Optionally the previous `testnetX` folder can be copied to the new `MMX_HOME` path, to avoid having to sync from scratch again.
+
 ## Plotting
 
 To get the farmer and pool keys for plotting:
