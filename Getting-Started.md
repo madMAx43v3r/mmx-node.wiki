@@ -72,7 +72,7 @@ echo true > config/local/timelord
 
 #### Custom data directory
 
-To have the blockchain and DB stored in a custom directory you can set environment variable `MMX_DATA`:
+To have the blockchain and DB stored in a custom directory you can set environment variable `MMX_DATA` (for example):
 ```
 export MMX_DATA=/mnt/mmx_data/
 ```
