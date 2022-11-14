@@ -144,12 +144,26 @@ To unlock a wallet with passphrase: `mmx wallet unlock`
 ## Farmer CLI
 To check on the farm: `mmx farm info`
 
+To get total space in bytes: `mmx farm get space`
+
+To show plot directories: `mmx farm get dirs`
+
 To add plot directories: `mmx farm add <dir>`
 
 To remove plot directories: `mmx farm remove <dir>`
 
-To show plot directories: `mmx farm get dirs`
-
-To get total space in bytes: `mmx farm get space`
-
 To reload plots: `mmx farm reload`
+
+
+## Harvester CLI
+To check on the harvester: `mmx harvester info`
+
+To get harvester space in bytes: `mmx harvester get space`
+
+To show plot directories: `mmx harvester get dirs`
+
+To add plot directories: `mmx harvester add <dir>`
+
+To remove plot directories: `mmx harvester remove <dir>`
+
+To reload plots: `mmx harvester reload`
