@@ -13,7 +13,7 @@ The (simplified) variable reward function is as follows:
 Where `min_reward` and `const_factor` are fixed at launch. This means that when a farmer wins a block, the reward they receive will be the highest one of three values: the minimum block reward (0.25 MMX), the calculated farmer reward based on total netspace, or the transaction fees for that block. If transaction fees are higher than farmer reward, no new coins are created, thus restricting coin supply. There is no limit on coins produced, and instead the value of the coin will depend on cost to farm as well as actual use of the coin.
 
 ### _Is there any pre-farm?_
-No, but starting from testnet8, we incentivize farmers who participate, contribute and report bugs. For every block won, the reward address is recorded and will be paid a fixed 0.25 MMX at the genesis block in mainnet. This also applies for testnet9 and subsequent testnets before mainnet launch.
+No, but starting from testnet8 (starting from block 25,000), we incentivize farmers who participate, contribute and report bugs. For every block won, the reward address is recorded and will be paid a fixed 0.25 MMX at the genesis block in mainnet. This also applies for testnet9 and subsequent testnets before mainnet launch.
 
 ### _How many MMX coins do I get per block reward?_
 It depends on the total netspace:
