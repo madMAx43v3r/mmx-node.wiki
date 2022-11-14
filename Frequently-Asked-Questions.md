@@ -8,9 +8,9 @@ MMX is (not) just another blockchain with a native token on it. Its code is writ
 ### _How does the variable reward model work?_
 The (simplified) variable reward function is as follows:
 \
-`reward = max(max(difficulty * const_factor, min_reward), TX fees)`.
+`reward = max(difficulty * const_factor, min_reward) + TX fees`
 \
-Where `min_reward` and `const_factor` are fixed at launch. This means that when a farmer wins a block, the reward they receive will be the highest one of three values: the minimum block reward (0.25 MMX), the calculated farmer reward based on total netspace, or the transaction fees for that block. If transaction fees are higher than farmer reward, no new coins are created, thus restricting coin supply. There is no limit on coins produced, and instead the value of the coin will depend on cost to farm as well as actual use of the coin.
+Where `min_reward` and `const_factor` are fixed at launch. This means that when a farmer wins a block, the reward they receive will be the higher of the 2 values: the minimum block reward (0.25 MMX) or the calculated farmer reward based on total netspace, plus the transaction fees for that block. There is no limit on coins produced, and instead the value of the coin will depend on cost to farm as well as actual use of the coin.
 
 ### _Is there any pre-farm?_
 No, but starting from testnet8 (starting from block 25,000), we incentivize farmers who participate, contribute and report bugs. For every block won, the reward address is recorded and will be paid a fixed 0.25 MMX at the genesis block in mainnet. This also applies for testnet9 and subsequent testnets before mainnet launch.
@@ -147,9 +147,7 @@ Example:
 ```
 
 ### _What size plots are supported?_
-For testnet, k26 and higher.
-
-For mainnet, k30 plots will be valid for 3 years, k31 plots will be valid for 6 years, while k32 and up have no time restriction.
+For testnet, k26 and higher. For mainnet, k30 plots will be valid for 3 years, k31 plots will be valid for 6 years, while k32 and up have no time restriction.
 
 ### _What are the benefits of plotting and farming higher k sizes?_
 A single k31 plot has roughly the size of two k30 plots. It is also twice as likely to find a proof. However, as seen above, plotting a higher k size also requires higher allocation of resources (temp space) and longer plotting time. For a small farm with a total number of plots less than 10000, plotting k30 plots is fine. For a large farm, it is better to plot higher k size plot to minimize the look-up time for finding proofs at every block height.
@@ -197,6 +195,7 @@ https://github.com/madMAx43v3r/mmx-node/wiki/Using-OpenCL-for-VDF-Verification
 
 ### _How do I know if I have installed and set up OpenCL drivers correctly?_
 Run clinfo in the command line. If it's showing at least 1 platform, it should work properly.
+
 For Windows, download proprietary clinfo utility from:
 
 https://opencl.gpuinfo.org/download.php
@@ -212,7 +211,9 @@ Then run the node with the GPU you want OpenCL to be done with:
 `./run_node.sh --opencl.platform "name"`
 
 For Nvidia, it's "NVIDIA CUDA"
+
 For AMD, it's "AMD Accelerated Parallel Processing"
+
 For Intel, it's "Intel(R) OpenCL"
 
 For a more permanent solution (or in Windows), you can also create a file named `platform` in ~/config/local/opencl/ and put the platform name in there. Please include the quotes "".
