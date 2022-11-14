@@ -397,7 +397,7 @@ No. VP still needs to be farmed like regular plot.
 ### _I have the fastest CPU in the world. How do I run the timelord and how would I check/know that I am winning timelord rewards?_
 You can run the node with ./run_node.sh --timelord 1. Look for a line that says, "timelord = "true/false.
 
-For a more permanent solution, create a file in your /config/local/ folder and put "true/false" in there and nothing else.
+For a more permanent solution, create a file named `timelord` in your /config/local/ folder and put "true/false" in there and nothing else.
 
 You should know if you're the fastest timelord in the network if your terminal/log says , "Broadcasting VDF for height XXXXX...."
 
