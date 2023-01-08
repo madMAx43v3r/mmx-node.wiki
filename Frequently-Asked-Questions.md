@@ -375,22 +375,21 @@ If you have set your farming reward sent to a cold wallet, you need to check tha
 If you currently have that set to point to `null` address, it's going to send reward to your default/hot wallet.
 
 
-# VP
+# Virtual Plots (VP)
 
-### _What is VP and how does it work?_
-Virtual Plot is implemented to further increase efficiency/lower electricity use in crypto-mining. VP can only get transaction fees (not whole block rewards). Each MMX staked constitutes ~35GB of VP and will last for 4 years (the life expectancy of a physical hard drive).
+### _What is a Virtual Plot and how does it work?_
+Virtual Plots allow to further increase efficiency/lower electricity use in crypto-mining. VPs can only get transaction fees (not whole block rewards). Each MMX deposited constitutes 50 GB of equivalent plot size, ie. 1 TB = 20 MMX. Withdrawal is possible but 10% is burned when doing so.
 
-### _How do I stake my MMX/make VP?_
-Go to the webGUI > Wallet > Contracts. Under "Contract Type", select mmx.contract.VirtualPlot and click create. Make sure the VP is tied to your public farmer key.
+### _How do I manage my VPs?_
+Go to WebGUI > Wallet > Plots. It is recommended to keep a single Virtual Plot below 0.1% of the total netspace, otherwise its win chance is reduced.
 
-Once the contract is created, you can then deposit your desired amount of MMX into the contract to stake VP. Your non-refundable MMX will be locked for 4 years.
-
-If you've done it correctly, restart your node (or `mmx farm reload`) and the harvester will report something like this:
+New VPs are picked up at the next plot reload, to farm a new VP immediately you have to reload your plots.
+The harvester will then report your virtual plots:
 
 `Harvester    Loaded 3 (physical) plots, 1 virtual plots, 0.0767306 TB total, 19.94 MMX total, took 2.341 sec`
 
 ### _So I have deposited all my MMX into my VP contract. Can I shutdown my node and expect lots of MMX in a year?_
-No. VP still needs to be farmed like regular plot.
+No. VPs still need to be farmed like regular plots.
 
 
 # Timelord
