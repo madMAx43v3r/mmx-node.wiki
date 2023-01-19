@@ -175,7 +175,9 @@ k34	880		500		< 1024			430
 Yes, you can make NFT plots, but you cannot farm them yet. Any NFT plot created now, will not be valid for mainnet, because they will be on a different blockchain and therefore, different contract pool key.
 
 ### _Can I use my GPU to make plots?_
-No, plotting uses your CPU and disk I/O. However, you can utilize your GPU to help verify VDF at every block height. The full node can be run entirely without any GPU acceleration, but in most cases, using a GPU will be faster and more power efficient.
+YES, in January 2023 Max released Gigahorse_
+https://github.com/madMAx43v3r/mmx-binaries/tree/master/mmx-cuda-plotter
+
 
 
 ## VDF Verifications
