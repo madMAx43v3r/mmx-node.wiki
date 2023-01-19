@@ -175,7 +175,8 @@ k34	880		500		< 1024			430
 Yes, you can make NFT plots, but you cannot farm them yet. Any NFT plot created now, will not be valid for mainnet, because they will be on a different blockchain and therefore, different contract pool key.
 
 ### _Can I use my GPU to make plots?_
-YES, in January 2023 Max released Gigahorse_
+YES, in January 2023 Max released Gigahorse
+
 https://github.com/madMAx43v3r/mmx-binaries/tree/master/mmx-cuda-plotter
 
 
