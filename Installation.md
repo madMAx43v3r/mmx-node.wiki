@@ -88,6 +88,85 @@ cd ../..
 ./make_devel.sh -DWITH_SECP256K1=1
 ```
 
+## Docker
+
+Docker images are available via `ghcr.io/madmax43v3r/mmx-node` in a few flavours:
+- `edge`: Latest commit cpu only
+- `edge-amd`: Latest commit with amd gpu support
+- `edge-nvidia`: Latest commit with nvidia gpu support
+
+Additionally, each semver tag produces tagged images using the same three flavours from above: `<major>.<minor>.<patch>`, `<major>.<minor>` and `<major>` each with their respective suffix (eg. `0.9.5-amd`). `latest` is set for the latest cpu only semver image.
+
+Each image provides a volume for `/data` which you can override with your own volume or a mapped path to customize the storage location of the node data.
+
+### CPU only
+
+A `docker-compose.yml` for the cpu only node can look like this:
+```yml
+version: '3'
+services:
+  node:
+    image: ghcr.io/madmax43v3r/mmx-node:edge
+    restart: unless-stopped
+    volumes:
+      - /some/path/to/mmx/node/data:/data
+```
+
+### AMD GPU
+
+For amd gpu support please see the following `docker-compose.yml`:
+```yml
+version: '3'
+services:
+  node:
+    image: ghcr.io/madmax43v3r/mmx-node:edge-amd
+    restart: unless-stopped
+    group_add:
+      - video
+      - render
+    devices:
+      - /dev/dri:/dev/dri
+      - /dev/kfd:/dev/kfd
+    volumes:
+      - /some/path/to/mmx/node/data:/data
+```
+Note: `- render` in `group_add` might need to be removed, depending on your system.
+
+### NVIDIA GPU
+
+For nvidia gpu support please see the following `docker-compose.yml`:
+```yml
+version: '3'
+services:
+  node:
+    image: ghcr.io/madmax43v3r/mmx-node:edge-nvidia
+    restart: unless-stopped
+    group_add:
+      - video
+      - render
+    devices:
+      - driver: nvidia
+        capabilities: [gpu]
+    volumes:
+      - /some/path/to/mmx/node/data:/data
+```
+Note: for nvidia you also need the `nvidia-container-runtime` installed on the host, for more info please see: https://nvidia.github.io/nvidia-container-runtime/
+
+### Remote harvester
+
+Running a remote harvester is done by overwriting the `CMD` of the Dockerfile, for example like this:
+```yml
+version: '3'
+services:
+  harvester:
+    image: ghcr.io/madmax43v3r/mmx-node:edge
+    restart: unless-stopped
+    volumes:
+      - /some/path/to/mmx/node/data:/data
+      - /some/path/to/disks:/disks
+    command: './run_harvester.sh -n <some ip or hostname here>:11333'
+```
+
 ## Custom storage path
 
 To change the storage path for everything you can set environment variable `MMX_HOME` to `/your/path/` (trailing slash required). By default the current directory is used, ie. `mmx-node`.
