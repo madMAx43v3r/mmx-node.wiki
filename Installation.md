@@ -141,16 +141,11 @@ services:
   node:
     image: ghcr.io/madmax43v3r/mmx-node:edge-nvidia
     restart: unless-stopped
-    group_add:
-      - video
-      - render
-    devices:
-      - driver: nvidia
-        capabilities: [gpu]
+    runtime: nvidia
     volumes:
       - /some/path/to/mmx/node/data:/data
 ```
-Note: for nvidia you also need the `nvidia-container-runtime` installed on the host, for more info please see: https://nvidia.github.io/nvidia-container-runtime/
+Note: for nvidia you also need the `NVIDIA Container Toolkit` installed on the host, for more info please see: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker
 
 ### Remote harvester
 
