@@ -1,6 +1,6 @@
 
 ### _When is mainnet launch?_
-Current latest estimate is Q2 2023.
+Current latest estimate is Q3 2023.
 
 ### _What is MMX? What problem is MMX trying to solve/how is it solving any problems any differently than other blockchains?_
 MMX is (not) just another blockchain with a native token on it. Its code is written from scratch, using proven logic from Chia's Proof of Space and improved SHA256 VDF similar to Solana. It's designed to be secure, fast, high throughput and energy efficient. MMX is truly decentralized, such that any transaction that is included into the blockchain costs transaction fee. This economically prevents grinding attack to the network. In order to help stabilize its price, farmers are rewarded variably, depending on netspace plus transaction fees on that block. By controlling the coin supply, it helps to prevent inflation and deflation. The native token MMX is designed to be used as an everyday currency.
