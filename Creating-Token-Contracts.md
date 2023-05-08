@@ -6,11 +6,12 @@ To deploy any contract to the blockchain, you will need to have a small amount o
 ## Example
 ```
 {
-        "__type": "mmx.contract.Token",
-        "name": "Memecoin",
-        "symbol": "MEME",
-        "decimals": 6,
-        "owner": "mmx1mqxtcngn4lv0y3n30c5mw4lhh4x7h7zjrs0r2qynethgy20fayaq3ngsm8"
+	"__type": "mmx.contract.Executable",
+	"name": "Stably USD",
+	"symbol": "USDS",
+	"decimals": 4,
+	"binary": "mmx1rnang04sx9srtf8kxzkyrn6mj6wcgwjjmthwmflvaxpnds9ev7eqdug0ag",
+	"init_args": ["mmx1owner..."]
 }
 ```
 In this example for memecoin, the decimals is set to 6 (1 million mojo equivalent) which sets 1 memecoin to the same scale as 1 mmx. The owner address must be set to a wallet address that you control, or else you won't be able to use the contract to mint tokens. This gets saved as a json file, and can then be deployed with `mmx wallet deploy /path/to/file.json`. When deployed, the contract will appear in the owner's wallet and tokens can be minted with `mmx wallet mint -a <amount> -x <token contract address> -t <target wallet address>`.
