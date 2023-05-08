@@ -7,9 +7,9 @@ To deploy any contract to the blockchain, you will need to have a small amount o
 ```
 {
 	"__type": "mmx.contract.Executable",
-	"name": "Stably USD",
-	"symbol": "USDS",
-	"decimals": 4,
+	"name": "Meme Coin",
+	"symbol": "MEME",
+	"decimals": 6,
 	"binary": "mmx1rnang04sx9srtf8kxzkyrn6mj6wcgwjjmthwmflvaxpnds9ev7eqdug0ag",
 	"init_args": ["mmx1owner..."]
 }
