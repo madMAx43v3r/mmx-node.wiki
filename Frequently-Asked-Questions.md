@@ -17,11 +17,16 @@ No, but starting from testnet8 (starting from block 25,000), we incentivize farm
 
 ### _How many MMX coins do I get per block reward?_
 It depends on average TX fee and the total netspace.
-```block reward = max(max(X, 0.5) - average_tx_fees, 0) + tx_fees```
+
+```
+block reward = max(max(X, 0.5) - average_tx_fees, 0) + tx_fees
+```
 where X is the variable reward from netspace.
-```Netspace        Reward
+```
+Netspace        Reward
 < 250 PB        0.50 MMX
-> 250 PB        2.00 MMX / EB```
+> 250 PB        2.00 MMX / EB
+```
 Note that if the block is won by a virtual plot, the farmer only gets transaction fees, no block reward.
 
 ### _Is there any dev fees?_
