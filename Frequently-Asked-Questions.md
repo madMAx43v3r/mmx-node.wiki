@@ -69,6 +69,7 @@ https://docs.google.com/spreadsheets/d/1io9pQs4lQiGp3R0vszy9lF_cCNTmY32g5ECSlmFE
 ### _How do I get started? How do I make/create MMX plots?_
 
 For Linux users, go to https://github.com/madMAx43v3r/chia-gigahorse/
+
 For Windows users, go to https://github.com/madMAx43v3r/chia-gigahorse/releases
 
 For -p [poolkey] and -f [farmerkey], see output of `mmx wallet keys`.
