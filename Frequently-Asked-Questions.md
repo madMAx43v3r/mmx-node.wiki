@@ -67,20 +67,9 @@ https://docs.google.com/spreadsheets/d/1io9pQs4lQiGp3R0vszy9lF_cCNTmY32g5ECSlmFE
 ## Plotting
 
 ### _How do I get started? How do I make/create MMX plots?_
-There are 2 plotters available at this time of writing. The original and official madMAx plotter for Linux can be downloaded at:
-https://github.com/madMAx43v3r/chia-plotter/
 
-For Windows, download the MMX node and use the built-in plotter from the GUI or command line.
-
-A modified/forked versions of Bladebit plotter are available to create MMX plots, though they are still in alpha/beta testing phase. The first one is in-RAM Linux-only, k32-only Bladebit alpha and maintained by Paspy:
-
-https://github.com/paspy/bladebit/tree/mmx_support
-
-The second is Bladebit disk beta forked and maintained by zcomputerwiz:
-
-https://github.com/zcomputerwiz/bladebit/releases/
-
-Make sure to specify `-x 11337`, to create plots for MMX.
+For Linux users, go to https://github.com/madMAx43v3r/chia-gigahorse/
+For Windows users, go to https://github.com/madMAx43v3r/chia-gigahorse/releases
 
 For -p [poolkey] and -f [farmerkey], see output of `mmx wallet keys`.
 
