@@ -1,6 +1,6 @@
 
 ### _When is mainnet launch?_
-Current latest estimate is Q3 2023.
+Current latest estimate is H1 2024.
 
 ### _What is MMX? What problem is MMX trying to solve/how is it solving any problems any differently than other blockchains?_
 MMX is (not) just another blockchain with a native token on it. Its code is written from scratch, using proven logic from Chia's Proof of Space and improved SHA256 VDF similar to Solana. It's designed to be secure, fast, high throughput and energy efficient. MMX is truly decentralized, such that any transaction that is included into the blockchain costs transaction fee. This economically prevents grinding attack to the network. In order to help stabilize its price, farmers are rewarded variably, depending on netspace plus transaction fees on that block. By controlling the coin supply, it helps to prevent inflation and deflation. The native token MMX is designed to be used as an everyday currency.
@@ -35,9 +35,6 @@ Starting from testnet10 and mainnet, there will not be dev fee on block reward.
 
 ### _How do you intend to prevent a replotting/grinding attack?_
 The replotting attack isn't so much an attack as it is an alternative way to provide proofs. Continuously replotting means using a very fast system to constantly make new plots that will always pass the filter, then dumping those plots out of memory when the next plot filter arrives. This would be the equivalent of having enough plots to always pass the plot filter. For a plot filter of 512, this means having 512 plots. While it could theoretically be possible to conduct such an attack with consumer hardware for k29 right now, it is not economically feasible to do so because it's much cheaper to buy storage for 512 plots. Passing the plot filter does not mean providing a successful proof and winning the block. To maintain MMX as proof of space and prevent it from turning into a proof of work grind, k30 will only be the minimum valid k-size for 3 years after mainnet launch, and k31 for 3 years beyond that and so on. In the event that technology advances faster than expected and grindable hardware is affordable sooner than expected, the plot filter can be reduced, thus lowering the number of "simulated" plots each fast plot is worth.
-
-### _If I start plotting now for testnet8/9, can I use the same plots to farm on mainnet?_
-Yes. All plots that were made with `-x 11337` will work on mainnet.
 
 ### _What kind of computer do I need to run MMX operations?_
 To make MMX plots, you need a computer with many fast cores/threads and high disk I/O. Some users use NVME SSDs to plot, some advanced users have even replaced NVME SSDs with RAM disk. (See below)
@@ -142,8 +139,11 @@ Example:
 ./chia_plot -f [insert your public farmer key here] -p [insert your pool key here] -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18 2>&1 | tee /home/user/desired_path/(filename).log;
 ```
 
-### _What size plots are supported?_
-For testnet, k26 and higher. For mainnet, k30 plots will be valid for 3 years, k31 plots will be valid for 6 years, while k32 and up have no time restriction.
+### _What size plots are supported? If I start plotting now for testnet8/9, can I use the same plots to farm on mainnet?_
+For testnet, k26 and higher. ~~For mainnet, k30 plots will be valid for 3 years, k31 plots will be valid for 6 years, while k32 and up have no time restriction.~~ There is a proposed new plot format for testnet11, where there is no plot filter to oppose compressed plots. More details will be revealed later.
+
+### __
+Yes. All plots that were made with `-x 11337` will work on mainnet.
 
 ### _What are the benefits of plotting and farming higher k sizes?_
 A single k31 plot has roughly the size of two k30 plots. It is also twice as likely to find a proof. However, as seen above, plotting a higher k size also requires higher allocation of resources (temp space) and longer plotting time. For a small farm with a total number of plots less than 10000, plotting k30 plots is fine. For a large farm, it is better to plot higher k size plot to minimize the look-up time for finding proofs at every block height.
