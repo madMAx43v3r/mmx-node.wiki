@@ -142,9 +142,6 @@ Example:
 ### _What size plots are supported? If I start plotting now for testnet8/9, can I use the same plots to farm on mainnet?_
 For testnet, k26 and higher. ~~For mainnet, k30 plots will be valid for 3 years, k31 plots will be valid for 6 years, while k32 and up have no time restriction.~~ There is a proposed new plot format for testnet11, where there is no plot filter to oppose compressed plots. More details will be revealed later.
 
-### __
-Yes. All plots that were made with `-x 11337` will work on mainnet.
-
 ### _What are the benefits of plotting and farming higher k sizes?_
 A single k31 plot has roughly the size of two k30 plots. It is also twice as likely to find a proof. However, as seen above, plotting a higher k size also requires higher allocation of resources (temp space) and longer plotting time. For a small farm with a total number of plots less than 10000, plotting k30 plots is fine. For a large farm, it is better to plot higher k size plot to minimize the look-up time for finding proofs at every block height.
 
