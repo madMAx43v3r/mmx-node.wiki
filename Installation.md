@@ -7,18 +7,18 @@ Note: OpenCL packages are optional, ie. `ocl-icd-opencl-dev`, etc.
 Ubuntu Linux:
 ```
 sudo apt update
-sudo apt install git cmake build-essential automake libtool libsecp256k1-dev libminiupnpc-dev libjemalloc-dev libzstd-dev zlib1g-dev ocl-icd-opencl-dev clinfo screen
+sudo apt install git cmake build-essential automake libtool libminiupnpc-dev libjemalloc-dev libzstd-dev zlib1g-dev ocl-icd-opencl-dev clinfo screen
 ```
 
 Arch Linux:
 ```
 sudo pacman -Syu
-sudo pacman -S base-devel git cmake automake libtool libsecp256k1 libsodium miniupnpc jemalloc zstd zlib opencl-headers ocl-icd clinfo screen
+sudo pacman -S base-devel git cmake automake libtool libsodium miniupnpc jemalloc zstd zlib opencl-headers ocl-icd clinfo screen
 ```
 
 Fedora Linux:
 ```
-yum install kernel-devel git cmake clinfo gcc gcc-c++ libsecp256k1-devel libsodium-devel miniupnpc-devel jemalloc-devel ocl-icd-devel opencl-headers opencl-utils ghc-zlib
+yum install kernel-devel git cmake clinfo gcc gcc-c++ libsodium-devel miniupnpc-devel jemalloc-devel ocl-icd-devel opencl-headers opencl-utils ghc-zlib
 ```
 
 OpenCL provides faster and more [efficient VDF verification](https://github.com/madMAx43v3r/mmx-node/wiki/Optimizations-for-VDF-Verification) using an integrated or dedicated GPU.
