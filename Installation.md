@@ -13,7 +13,7 @@ sudo apt install git cmake build-essential automake libtool libsecp256k1-dev lib
 Arch Linux:
 ```
 sudo pacman -Syu
-sudo pacman -S base-devel git cmake zlib libsecp256k1 libsodium miniupnpc jemalloc opencl-headers ocl-icd clinfo screen
+sudo pacman -S base-devel git cmake automake libtool libsecp256k1 libsodium miniupnpc jemalloc zstd zlib opencl-headers ocl-icd clinfo screen
 ```
 
 Fedora Linux:
