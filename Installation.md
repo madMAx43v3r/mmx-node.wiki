@@ -39,8 +39,7 @@ sudo adduser $USER render
 ```
 git clone https://github.com/madMAx43v3r/mmx-node.git
 cd mmx-node
-git submodule update --init --recursive
-./make_devel.sh
+./update.sh
 ```
 
 To update to latest version:
