@@ -80,7 +80,7 @@ A node restart is required. Optionally the previous `testnetX` folder can be cop
 
 ## Plotting
 
-To get the farmer and pool keys for plotting:
+To get the farmer key for plotting:
 ```
 mmx wallet keys [-j index]
 ```
@@ -89,7 +89,21 @@ The node needs to be running for this command to work. (`-j` to specify the inde
 
 Note: During plotting, the node does not need to be running (the plotter doesn't even need internet connection).
 
-Download plotter here: https://github.com/madMAx43v3r/mmx-binaries/tree/master/mmx-cuda-plotter
+Download CUDA plotter here: https://github.com/madMAx43v3r/mmx-binaries/tree/master/mmx-cuda-plotter
+
+There is no CPU plotter anymore for the new format, because it would be too inefficient. Any old Nvidia GPU will do, Maxwell or newer.
+
+Example Full RAM: `./mmx_cuda_plot_k30 -C 5 -n -1 -t /mnt/tmp_ssd/ -d <dst> -f <farmer_key>`
+
+Example Partial RAM: `./mmx_cuda_plot_k30 -C 5 -n -1 -2 /mnt/tmp_ssd/ -d <dst> -f <farmer_key>`
+
+Example Disk Mode: `./mmx_cuda_plot_k30 -C 5 -n -1 -3 /mnt/tmp_ssd/ -d <dst> -f <farmer_key>`
+
+Usage is the same as for Gigahorse (https://github.com/madMAx43v3r/chia-gigahorse/tree/master/cuda-plotter), just without `-p` pool key.
+
+If you have a fast CPU ([passmark benchmark](https://www.cpubenchmark.net) >= 5000 points) you can use `-C 10` for HDD plots.
+
+To create SSD plots (for farming on SSDs) add `--ssd` to the command and use `-C 0`. SSD plots are 250% more efficient but cannot be farmed on HDDs. They have higher CPU load to farm, hence it's recommended to plot uncompressed.
 
 The minimum k-size for mainnet will be k29, for testnet it is k26. The plots from testnet11 and onwards can be reused for mainnet later.
 
