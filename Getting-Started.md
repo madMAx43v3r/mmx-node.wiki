@@ -89,19 +89,9 @@ The node needs to be running for this command to work. (`-j` to specify the inde
 
 Note: During plotting, the node does not need to be running (the plotter doesn't even need internet connection).
 
-Once you're ready to make MMX plots, run the latest version of my plotter and add the parameter "-x 11337".
+Download plotter here: https://github.com/madMAx43v3r/mmx-binaries/tree/master/mmx-cuda-plotter
 
-Download plotter here: https://github.com/madMAx43v3r/chia-plotter/
-
-
-It will show the following output at the beginning to confirm the new plot format (from testnet3 onwards):
-```
-Network Port: 11337 [MMX] (unique)
-```
-The new plots will have a name starting with "plot-mmx-". Plots created before that version are only valid on testnet1/2.
-
-The minimum K size for mainnet will be k30, for testnets it is k26. The plots from testnet3 and onwards can be reused for mainnet later.
-However there will be a time limit for k30 and k31, ~3 years for k30 and ~6 years for k31, to prevent grinding attacks in the future.
+The minimum k-size for mainnet will be k29, for testnet it is k26. The plots from testnet11 and onwards can be reused for mainnet later.
 
 To add a plot directory add the path to `plot_dirs` array in `config/local/Harvester.json`, for example:
 ```
@@ -115,7 +105,7 @@ To add a plot directory add the path to `plot_dirs` array in `config/local/Harve
 ```
 Directories are searched recursively by default. To disable recursive search you can set `recursive_search` to `false` in `Harvester.json`.
 
-For the above reason, avoid adding a root directory (e.g. H:\). Instead, make a folder and place all your plots in there (e.g. H:\MMX Plots\).
+For the above reason, avoid adding a root directory (e.g. `H:\`), unless your drive only contains plots. Instead, make a folder and place all your plots in there (e.g. `H:\MMX Plots\`).
 
 ## Running a Node
 
@@ -126,7 +116,7 @@ To run a node for the current testnet:
 ./run_node.sh
 ```
 
-You can enable port forwarding on TCP port 12338, if you want to help out the network and accept incoming connections.
+You can enable port forwarding on TCP port 12341, if you want to help out the network and accept incoming connections.
 
 To set a custom storage path for the blockchain, wallet files, etc:
 ```
