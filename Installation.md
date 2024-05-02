@@ -13,7 +13,7 @@ sudo apt install git cmake build-essential automake libtool libminiupnpc-dev lib
 Arch Linux:
 ```
 sudo pacman -Syu
-sudo pacman -S base-devel git cmake automake libtool miniupnpc jemalloc zstd zlib opencl-headers ocl-icd clinfo screen
+sudo pacman -S base-devel git cmake miniupnpc jemalloc zstd zlib opencl-headers ocl-icd clinfo screen
 ```
 
 Fedora Linux:
