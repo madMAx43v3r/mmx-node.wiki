@@ -84,8 +84,11 @@ To get the farmer key for plotting:
 ```
 mmx wallet keys [-j index]
 ```
-
 The node needs to be running for this command to work. (`-j` to specify the index of a non-default wallet)
+
+Via GUI the farmer key can be found in Wallet > Info section, see `farmer_public_key`: 
+
+![image](https://github.com/madMAx43v3r/mmx-node/assets/951738/7ebc8eaa-d0f9-43fd-bb87-0788a59b138a)
 
 Note: During plotting, the node does not need to be running (the plotter doesn't even need internet connection).
 
@@ -101,7 +104,7 @@ Example Disk Mode: `./mmx_cuda_plot_k30 -C 5 -n -1 -3 /mnt/tmp_ssd/ -d <dst> -f 
 
 Usage is the same as for Gigahorse (https://github.com/madMAx43v3r/chia-gigahorse/tree/master/cuda-plotter), just without `-p` pool key.
 
-If you have a fast CPU ([passmark benchmark](https://www.cpubenchmark.net) >= 5000 points) you can use `-C 10` for HDD plots.
+If you have a fast CPU ([passmark benchmark](https://www.cpubenchmark.net) > 5000 points) you can use `-C 10` for HDD plots.
 
 To create SSD plots (for farming on SSDs) add `--ssd` to the command and use `-C 0`. SSD plots are 250% more efficient but cannot be farmed on HDDs. They have higher CPU load to farm, hence it's recommended to plot uncompressed.
 
