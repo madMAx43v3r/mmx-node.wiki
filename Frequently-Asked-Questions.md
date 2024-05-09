@@ -1,6 +1,6 @@
 
 ### _When is mainnet launch?_
-Current latest estimate is H1 2024.
+Current latest estimate is H2 2024.
 
 ### _What is MMX? What problem is MMX trying to solve/how is it solving any problems any differently than other blockchains?_
 MMX is (not) just another blockchain with a native token on it. Its code is written from scratch, using proven logic from Chia's Proof of Space and improved SHA256 VDF similar to Solana. It's designed to be secure, fast, high throughput and energy efficient. MMX is truly decentralized, such that any transaction that is included into the blockchain costs transaction fee. This economically prevents grinding attack to the network. In order to help stabilize its price, farmers are rewarded variably, depending on netspace plus transaction fees on that block. By controlling the coin supply, it helps to prevent inflation and deflation. The native token MMX is designed to be used as an everyday currency.
@@ -31,7 +31,7 @@ Note that if the block is won by a virtual plot, the farmer only gets transactio
 
 ### _Is there any dev fees?_
 On mainnet, there will be a dev fee for MMX transfer, token transfer and swap/trade.
-Starting from testnet10 and mainnet, there will not be dev fee on block reward.
+Starting from testnet10 and on mainnet, there will not be dev fee on block reward.
 
 ### _How do you intend to prevent a replotting/grinding attack?_
 The replotting attack isn't so much an attack as it is an alternative way to provide proofs. Continuously replotting means using a very fast system to constantly make new plots that will always pass the filter, then dumping those plots out of memory when the next plot filter arrives. This would be the equivalent of having enough plots to always pass the plot filter. For a plot filter of 512, this means having 512 plots. While it could theoretically be possible to conduct such an attack with consumer hardware for k29 right now, it is not economically feasible to do so because it's much cheaper to buy storage for 512 plots. Passing the plot filter does not mean providing a successful proof and winning the block. To maintain MMX as proof of space and prevent it from turning into a proof of work grind, k30 will only be the minimum valid k-size for 3 years after mainnet launch, and k31 for 3 years beyond that and so on. In the event that technology advances faster than expected and grindable hardware is affordable sooner than expected, the plot filter can be reduced, thus lowering the number of "simulated" plots each fast plot is worth.
@@ -75,60 +75,50 @@ In order to do this, first you have to create a wallet. (See below how to create
 
 To plot for pools, specify -c [contract address] instead of -p [poolkey].
 
-For k32 plot size, [tmpdir] needs about 220 GiB space and it will handle about 25% of all writes.
-[tmpdir2] needs about 110 GiB space and ideally is a RAM drive - it will handle about 75% of all writes.
-Combined (tmpdir + tmpdir2) peak disk usage is less than 256 GiB.
+A new plot format has been introduced for testnet11. Farmers who had plotted from testnet8/9/10 had to replot in order to participate in farming for testnet11. New farmer key is also required (66 characters instead of old 96 characters). Old wallet.dat will be reuseable, as well as the 24 seed mnemonic words.
+
+In case of <count> != 1, you may press Ctrl-C for graceful termination after current plot is finished,
+or double press Ctrl-C to terminate immediately.
 
 
 Usage:
-  chia_plot [OPTION...]
+  mmx_cuda_plot [OPTION...]
 
-  -k, --size arg	K size (default = 32, k <= 32)
-
-  -x, --port arg	Network port (default = 8444, chives = 9699, mmx = 11337)
-
-  -n, --count arg	Number of plots to create (default = 1, -1 = infinite)
-
-  -r, --threads arg	Number of threads (default = 4)
-
-  -u, --buckets arg	Number of buckets (default = 256)
-
-  -v, --buckets3 arg	Number of buckets for phase 3+4 (default = buckets)
-
-  -t, --tmpdir arg	Temporary directory, needs ~220 GiB (default = $PWD)
-
-  -2, --tmpdir2 arg	Temporary directory 2, needs ~110 GiB [RAM] (default = [tmpdir])
-
-  -d, --finaldir arg	Final directory to copy plot in parallel (default = [tmpdir])
-
-  -s, --stagedir arg	Stage directory to write plot file (default = [tmpdir])
-
-  -w, --waitforcopy	Wait for copy to start next plot
-
-  -p, --poolkey arg	Pool Public Key (48 bytes)
-
-  -c, --contract arg	Pool Contract Address (62 chars)
-
-  -f, --farmerkey arg	Farmer Public Key (48 bytes)
-
-  -G, --tmptoggle	Alternate tmpdir/tmpdir2 (default = false)
-
-  -D, --directout	Create plot directly in finaldir (default = false)
-
-  -Z, --unique		Make unique plot (default = false)
-
-  -K, --rmulti2 arg	Thread multiplier for P2 (default = 1)
-
-  --version		Print version
-
-  --help		Print help
+  -C, --level arg      Compression level (0 to 15)
+      --ssd            Make SSD plots
+  -n, --count arg      Number of plots to create (default = 1, unlimited =
+                       -1)
+  -g, --device arg     CUDA device (default = 0)
+  -r, --ndevices arg   Number of CUDA devices (default = 1)
+  -t, --tmpdir arg     Temporary directories for plot storage (default =
+                       $PWD)
+  -2, --tmpdir2 arg    Temporary directory 2 for partial RAM / disk mode
+                       (default = @RAM)
+  -3, --tmpdir3 arg    Temporary directory 3 for disk mode (default = @RAM)
+  -d, --finaldir arg   Final destinations (default = <tmpdir>, remote =
+                       @HOST)
+  -z, --dstport arg    Destination port for remote copy (default = 1337)
+  -w, --waitforcopy    Wait for copy to start next plot
+  -c, --contract arg   Pool Contract Address (62 chars)
+  -f, --farmerkey arg  Farmer Public Key (33 bytes)
+  -S, --streams arg    Number of parallel streams (default = 3, must be >= 2)
+  -B, --chunksize arg  Bucket chunk size in MiB (default = 16, 1 to 256)
+  -Q, --maxtmp arg     Max number of plots to cache in tmpdir (default = -1)
+  -A, --copylimit arg  Max number of parallel copies in total (default = -1)
+  -W, --maxcopy arg    Max number of parallel copies to same HDD (default =
+                       1, unlimited = -1)
+  -M, --memory arg     Max shared / pinned memory in GiB (default =
+                       unlimited)
+      --version        Print version
+  -h, --help           Print help
 
 In case of -n [count] != 1, you may press Ctrl-C for graceful termination after current plot is finished,
 or double press Ctrl-C to terminate immediately.
 
+
 Example:
 ```
-./chia_plot -f [insert your public farmer key here] -p [insert your pool key here] -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18
+./mmx_cuda_plot -f [insert your public farmer key here] -p [insert your pool key here]  -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -C 3 -S 2  -n 18
 ```
 
 ### _How do I make the plotter log into a text file for each plot created?_
@@ -136,31 +126,30 @@ At the end of the command, add `2>&1 | tee /home/user/desired_path/$(uuid).log;`
 
 Example:
 ```
-./chia_plot -f [insert your public farmer key here] -p [insert your pool key here] -u 128 -k 30 -x 11337 -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -r 6 -K 2 -n 18 2>&1 | tee /home/user/desired_path/(filename).log;
+./mmx_cuda_plot -f [insert your public farmer key here] -p [insert your pool key here]  -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -C 3 -S 2  -n 18 2>&1 | tee /home/user/desired_path/(filename).log;
 ```
 
-### _What size plots are supported? If I start plotting now for testnet8/9, can I use the same plots to farm on mainnet?_
-For testnet, k26 and higher. ~~For mainnet, k30 plots will be valid for 3 years, k31 plots will be valid for 6 years, while k32 and up have no time restriction.~~ There is a proposed new plot format for testnet11, where there is no plot filter to oppose compressed plots. More details will be revealed later.
+### _What size plots are supported? If I start plotting now for testnet11, can I use the same plots to farm on mainnet?_
+For testnet, k26 and higher. For mainnet, k29 to k32 are supported.
 
 ### _What are the benefits of plotting and farming higher k sizes?_
 A single k31 plot has roughly the size of two k30 plots. It is also twice as likely to find a proof. However, as seen above, plotting a higher k size also requires higher allocation of resources (temp space) and longer plotting time. For a small farm with a total number of plots less than 10000, plotting k30 plots is fine. For a large farm, it is better to plot higher k size plot to minimize the look-up time for finding proofs at every block height.
 
 Lookup times of < 1 sec is considered good and  < 3 sec is acceptable, whereas anything higher than 5 seconds risk losing block rewards.
 
-### _Can I use RAMdisk to make plots?_
-Yes, here is the following size requirements for different k sizes:
+### _Can I use RAMdisk to make plots? How much temp space is needed to create HDD plots?_
+Current plotter use the RAM natively, there is no need to assign RAM disk or tmpfs.
+
 ```
-	Temp1 (GiB)	Temp2 (GiB)	Combined Peak (GiB)	Final Plot size (GiB)
+	Partial		All in RAM	Final Plot size (GiB)
 
-k30	 55		 _27_		<   64			 24
+k29	 34		63		 _37.0_
 
-k31	110 		 55		   _123_		 50
+k30	 65		_117_		 _75.3_
 
-k32	220		_110_		   _247_		101
+k31	124		_216_		_155.1_
 
-k33	440		249		<  512			209
-
-k34	880		500		< 1024			430
+k32	240		_408_		_320.3_
 ```
 **Note: The numbers above are just an approximation.**
 
@@ -171,7 +160,6 @@ Yes, you can make NFT plots, but you cannot farm them yet. Any NFT plot created 
 YES, in January 2023 Max released Gigahorse GPU plotter:
 
 https://github.com/madMAx43v3r/mmx-binaries/tree/master/mmx-cuda-plotter
-
 
 
 ## VDF Verifications
