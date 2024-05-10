@@ -15,6 +15,15 @@ Where `min_reward` and `const_factor` are fixed at launch. This means that when 
 ### _Is there any pre-farm?_
 No, but starting from testnet8 (starting from block 25,000), we incentivize farmers who participate, contribute and report bugs. For every block won, the reward address is recorded and will be paid a fixed 0.25 MMX at the genesis block in mainnet. This also applies for testnet9 and subsequent testnets before mainnet launch.
 
+| Release | Date | Description |
+| :--- | :--- | :--- |
+| testnet8 | Oct 2022 | Finished. Incentivized testnet, height 25k-425k. <sup>[2]</sup> |
+| testnet9 | Dec 2022 | Finished. Incentivized testnet, height 25k-1220k. <sup>[2]</sup> |
+| testnet10 | Apr 2023 | Finished. Incentivized testnet, height 40k-3200k. <sup>[2]</sup> |
+| testnet11 | May 2024 | Active. New plot format, compression resistant. |
+| testnet12 | June 2024 | Planned. Incentivized testnet, height 25k-tbd. <sup>[2]</sup> |
+
+
 ### _How many MMX coins do I get per block reward?_
 It depends on average TX fee and the total netspace.
 
@@ -65,20 +74,15 @@ https://docs.google.com/spreadsheets/d/1io9pQs4lQiGp3R0vszy9lF_cCNTmY32g5ECSlmFE
 
 ### _How do I get started? How do I make/create MMX plots?_
 
-For Linux users, go to https://github.com/madMAx43v3r/chia-gigahorse/
+To download the plotter, go to https://github.com/madMAx43v3r/mmx-binaries/tree/master/mmx-cuda-plotter
 
-For Windows users, go to https://github.com/madMAx43v3r/chia-gigahorse/releases
+Before creating a plot, you need to have a farmer key by creating a wallet first. (See below how to create a wallet)
 
-For -p [poolkey] and -f [farmerkey], see output of `mmx wallet keys`.
+In order to get -f [farmerkey], see output of `mmx wallet keys`.
 
-In order to do this, first you have to create a wallet. (See below how to create a wallet)
-
-To plot for pools, specify -c [contract address] instead of -p [poolkey].
+To plot for testnet11 and later, you don't need to input -p [poolkey] as it has been disabled. To plot for pool plots, you'll need to replot for mainnet later, by specifying -c [contract address] instead of -p [poolkey].
 
 A new plot format has been introduced for testnet11. Farmers who had plotted from testnet8/9/10 had to replot in order to participate in farming for testnet11. New farmer key is also required (66 characters instead of old 96 characters). Old wallet.dat will be reuseable, as well as the 24 seed mnemonic words.
-
-In case of <count> != 1, you may press Ctrl-C for graceful termination after current plot is finished,
-or double press Ctrl-C to terminate immediately.
 
 
 Usage:
