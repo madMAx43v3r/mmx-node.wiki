@@ -46,9 +46,9 @@ Starting from testnet10 and on mainnet, there will not be dev fee on block rewar
 The replotting attack isn't so much an attack as it is an alternative way to provide proofs. Continuously replotting means using a very fast system to constantly make new plots that will always pass the filter, then dumping those plots out of memory when the next plot filter arrives. This would be the equivalent of having enough plots to always pass the plot filter. For a plot filter of 512, this means having 512 plots. While it could theoretically be possible to conduct such an attack with consumer hardware for k29 right now, it is not economically feasible to do so because it's much cheaper to buy storage for 512 plots. Passing the plot filter does not mean providing a successful proof and winning the block. To maintain MMX as proof of space and prevent it from turning into a proof of work grind, k30 will only be the minimum valid k-size for 3 years after mainnet launch, and k31 for 3 years beyond that and so on. In the event that technology advances faster than expected and grindable hardware is affordable sooner than expected, the plot filter can be reduced, thus lowering the number of "simulated" plots each fast plot is worth.
 
 ### _What kind of computer do I need to run MMX operations?_
-To make MMX plots, you need a computer with many fast cores/threads and high disk I/O. Some users use NVME SSDs to plot, some advanced users have even replaced NVME SSDs with RAM disk. (See below)
+To make MMX plots, you need a computer with many fast cores/threads and high disk I/O. Some users use NVME SSDs to plot, some advanced users have even plotted all in RAM. (See below)
 
-To farm plotted MMX plots, you only need a computer with 4GB RAM and a decently fast CPU, like a dual-core Pentium or even Celeron. Most CPUs from 2015+ can run MMX harvester. In a local area network, you can run multiple harvester machines connected to one node.
+To farm plotted MMX plots, you only need a computer with 4GB RAM and a decently fast CPU, like a dual-core Pentium or even Celeron. Most CPUs from 2015+ can run MMX node. In a local area network, you can run multiple harvester machines connected to one node.
 
 ### _Can I use Chia/Chives plots to farm MMX?_
 No. Like Chives, MMX is using unique plots to differentiate itself from Chia. If the value of the coin rises, additional netspace will be plotted, which will increase the production of new coins, which will re-balance the coin value in a feedback loop.
@@ -124,8 +124,36 @@ Example:
 ./mmx_cuda_plot -f [insert your public farmer key here] -p [insert your pool key here]  -t /mnt/NVME/Temp/ -2 /mnt/ramdisk/ -d /mnt/NVME/Temp/ -C 3 -S 2  -n 18 2>&1 | tee /home/user/desired_path/(filename).log;
 ```
 
+### _What is the difference between HDD and SSD plots?_
+HDD plots have an extra (huge) table that stores the hash output, so looking up the X values to compute quality, is not needed. As such, HDD plot size is much bigger than SSD (about 2.5x bigger), but SSD plots require much more IOPS and compute to farm effectively.
+
 ### _What size plots are supported? If I start plotting now for testnet11, can I use the same plots to farm on mainnet?_
 For testnet, k26 and higher. For mainnet, k29 to k32 are supported.
+
+### *What k size and C level should I plot?*
+
+That depends on what kind of hardware you already have. The minimum k size of k29 requires 64GB to plot all in RAM. If you only have 32GB RAM and huge/fast NVMe, you can try plotting in partial RAM. Or you can disk plot k32s.
+If you have 128GB or 256GB RAM, you should try to plot the largest k size possible (k30 and k31 all in RAM, respectively).
+
+With the latest new MMX plot format, there is probably 3% difference in non-compressed and C15 (maximum compression). So it's not really worth the extra compute for just a few GB difference. Personally, I think C1-C5 is where it matters. I recommend C3 if you're harvesting with a Pi4 and have farm size < 300TB. If you run dual Xeon v3/v4, you can try C5 or C6. 
+
+### _What are the final plot sizes for k29 to k32, C0 to C15 ?_
+Please refer to this spreadsheet, switch to the "Miscellaneous" tab.
+https://docs.google.com/spreadsheets/d/1EROCHCRJczwlohun0Wx0d2mzCzDrOMoMm-OEB-3voFE/
+
+### _How much temp space do I need for this MMX new plot format?_
+Please refer to this table
+https://github.com/voidxno/mmx-node-notes/wiki/New-plot-format-testnet11#plotting
+
+and also this spreadsheet, switch to the "Miscellaneous" tab.
+https://docs.google.com/spreadsheets/d/1EROCHCRJczwlohun0Wx0d2mzCzDrOMoMm-OEB-3voFE/
+
+### _I have GPU xxx and I plot kxx plot Cxx in xxx seconds. How fast are others plotting?_
+Check out this spreadsheet:
+https://docs.google.com/spreadsheets/d/1EROCHCRJczwlohun0Wx0d2mzCzDrOMoMm-OEB-3voFE/
+
+### _I started plotting but got stuck in Phase 1, table 1._
+Phase 1, table 1 is very compute heavy and now takes more than 50% of the plot time (if you're plotting all in RAM). In most cases, you'd be limited by the compute capabilities of your GPU. If it doesn't return an error, keep waiting for at least 5 minutes before assuming it's stuck.
 
 ### _What are the benefits of plotting and farming higher k sizes?_
 A single k31 plot has roughly the size of two k30 plots. It is also twice as likely to find a proof. However, as seen above, plotting a higher k size also requires higher allocation of resources (temp space) and longer plotting time. For a small farm with a total number of plots less than 10000, plotting k30 plots is fine. For a large farm, it is better to plot higher k size plot to minimize the look-up time for finding proofs at every block height.
@@ -259,6 +287,10 @@ Alternatively, you can open terminal window from MMX-node folder/shortcut from t
 ### _Where can I find a list of CLI commands for MMX node?_
 https://github.com/madMAx43v3r/mmx-node/wiki/CLI-Commands
 
+### _How is network difficulty calculated?_
+
+Difficulty is adjusted by a defined (and enforced via consensus) exponential low-pass filter, such that the average proof score is 8192, which will yield 8 proofs per block on average.
+
 ### _I left my node running for several hours and when I came back, it's saying that I have forked from the network and there is no way of recovering/syncing to the current height. How can I fix this?_
 
 You can revert to a lower height in the GUI settings page now. The height should be about 1000 blocks before the node gets stuck.
@@ -300,7 +332,7 @@ Note that the last entry is not followed by a `,`
 The score is actually an indication of how close your plot has proofs for the challenge. The lower the score, the better the proof is.
 
 ### _Do I need to open some ports to allow MMX to communicate with other peers?_
-You don't have to. But if you have fast internet connection and feel like helping out the network by allowing incoming connections, you can enable port forwarding on TCP 12338 for testnet8.
+You don't have to. But if you have fast internet connection and feel like helping out the network by allowing incoming connections, you can enable port forwarding on TCP 12341 for testnet11.
 
 UPnP automatic port forwarding is now enabled by default, however it can disabled in GUI settings.
 
@@ -395,4 +427,6 @@ For a more permanent solution, create a file named `timelord` in your /config/lo
 
 You should know if you're the fastest timelord in the network if your terminal/log says , "Broadcasting VDF for height XXXXX...."
 
-Then you'll be randomly rewarded 0.5 MMX (for testnet7) every ~256 blocks.
+Then you'll be rewarded 0.005 MMX for every block.
+
+For more info, you can read about timelord here: https://github.com/voidxno/mmx-node-notes/wiki/Optimizations-for-TimeLord
