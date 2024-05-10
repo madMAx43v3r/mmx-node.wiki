@@ -50,17 +50,6 @@ To make MMX plots, you need a computer with many fast cores/threads and high dis
 
 To farm plotted MMX plots, you only need a computer with 4GB RAM and a decently fast CPU, like a dual-core Pentium or even Celeron. Most CPUs from 2015+ can run MMX harvester. In a local area network, you can run multiple harvester machines connected to one node.
 
-However the node has to verify VDFs, which requires either a fast CPU or a (decent) GPU.
-
-### _What is VDF and why do we need to do it as a farmer?_
-A Verifiable Delay Function, is the Proof of Time part in Proof of Space and Time. It is referred to as a proof that a sequential function was executed a certain number of times.
-
-Verifiable: A verifier can verify the proof in a shorter amount of time than it took to generate it.
-
-Delay: It proofs that a certain amount of real time has elapsed.
-
-Function: This means it’s deterministic. Computing a VDF with an input x always yields the same result y.
-
 ### _Can I use Chia/Chives plots to farm MMX?_
 No. Like Chives, MMX is using unique plots to differentiate itself from Chia. If the value of the coin rises, additional netspace will be plotted, which will increase the production of new coins, which will re-balance the coin value in a feedback loop.
 
@@ -149,9 +138,9 @@ Current plotter use the RAM natively, there is no need to assign RAM disk or tmp
 ```
 	Partial		All in RAM	Final Plot size (GiB)
 
-k29	 34		63		 _37.0_
+k29	 33		63		 _37.0_
 
-k30	 65		_117_		 _75.3_
+k30	 64		_117_		 _75.3_
 
 k31	124		_216_		_155.1_
 
@@ -162,26 +151,31 @@ k32	240		_408_		_320.3_
 ### _Can I start making NFT plots now for MMX?_
 Yes, you can make NFT plots, but you cannot farm them yet. Any NFT plot created now, will not be valid for mainnet, because they will be on a different blockchain and therefore, different contract pool key.
 
-### _Can I use my GPU to make plots?_
-YES, in January 2023 Max released Gigahorse GPU plotter:
-
-https://github.com/madMAx43v3r/mmx-binaries/tree/master/mmx-cuda-plotter
-
 
 ## VDF Verifications
 
-### _What kind of GPU is supported for verifying the VDF? What's the minimum required/recommended GPU for VDF verifications?_
-Nvidia's GT1030 is affordable, power efficient and does VDF verifications in < 2 seconds, while the GTX1650 does it in ~1 second. For best results, devices which support OpenCL 1.2 are recommended. It has been demonstrated that OpenCL 1.1 devices can verify VDFs, but performance is significantly lower than cards even 1 generation newer, and the additional requirement of installing specific drivers to support the older cards can be challenging, depending on the operating system used. For a list of supported GPUs, please see:
+### _What is VDF and why do we need to verify it as a farmer?_
+A Verifiable Delay Function, is the Proof of Time part in Proof of Space and Time. It is referred to as a proof that a sequential function was executed a certain number of times.
+
+Verifiable: A verifier can verify the proof in a shorter amount of time than it took to generate it.
+
+Delay: It proofs that a certain amount of real time has elapsed.
+
+Function: This means it’s deterministic. Computing a VDF with an input x always yields the same result y.
+
+VDF verification requires either a fast multi-threaded CPU or a (decent) GPU.
+
+### _What kind of GPU do I need for verifying the VDF? What's the minimum required/recommended GPU for VDF verifications?_
+Nvidia's GT1030 is affordable, power efficient and does VDF verifications in < 4 seconds, while the GTX1650 does it in < 1 second. For best results, devices which support OpenCL 1.2 are recommended. It has been demonstrated that OpenCL 1.1 devices can verify VDFs, but performance is significantly lower than cards even 1 generation newer, and the additional requirement of installing specific drivers to support the older cards can be challenging, depending on the operating system used. For a list of supported GPUs, please see:
 
 https://docs.google.com/spreadsheets/d/1LqyZut0JBwQpbCBnh73fPXkT-1WbCYoXVnIbf6jeyac/
 
-### _My node is showing `VDF verification took longer than recommended: x.xxx sec` or `[Node] WARN: VDF verification took longer than block interval, unable to keep sync!`. What is wrong?_
-Verification times below 3 sec is good, whereas anything > 5 seconds is bad. If your VDF verification, either done by the CPU or GPU, took more than 5 seconds, then you will get this warning message. Upgrading your CPU or GPU is strongly recommended. To see a list of  VDF times from popular GPUs, please see:
+For a list of popular GPUs with their VDF times, please see:
 
 https://docs.google.com/spreadsheets/d/1NlK-dq7vCbX4NHzrOloyy4ylLW-fdXjuT8468__SF64/
 
-### _How do I get OpenCL to do VDF verifications?_
-https://github.com/madMAx43v3r/mmx-node/wiki/Using-OpenCL-for-VDF-Verification
+### _My node is showing `VDF verification took longer than recommended: x.xxx sec` or `[Node] WARN: VDF verification took longer than block interval, unable to keep sync!`. What is wrong?_
+Verification times below 3 sec is good, whereas anything > 5 seconds is bad. If your VDF verification, either done by the CPU or GPU, took more than 5 seconds, then you will get this warning message. Upgrading your CPU or GPU is strongly recommended. If you think you have a fast GPU and still getting this message, verify that your GPU driver is properly installed and the verification process is really done with the GPU, not the CPU.
 
 ### _How do I know if I have installed and set up OpenCL drivers correctly?_
 Run clinfo in the command line. If it's showing at least 1 platform, it should work properly.
@@ -189,6 +183,9 @@ Run clinfo in the command line. If it's showing at least 1 platform, it should w
 For Windows, download proprietary clinfo utility from:
 
 https://opencl.gpuinfo.org/download.php
+
+### _How do I get OpenCL to do VDF verifications?_
+https://github.com/madMAx43v3r/mmx-node/wiki/Using-OpenCL-for-VDF-Verification
 
 ### _I have an Intel/AMD CPU that come with an iGPU and another discrete GPU installed. MMX can use the iGPU to do OpenCL VDF, but not with the discrete GPU. How can I use the discrete GPU to do OpenCL VDF?_
 First, install the drivers for the discrete GPU. Use clinfo for Linux or for Windows, download clinfo utility here:
@@ -230,8 +227,21 @@ VDF verification is done every 10 seconds and only for the latest block height. 
 
 ## Node
 
+### _How do I get started? Where do I download the client?_
+https://github.com/madMAx43v3r/mmx-node/wiki/Installation
+https://github.com/madMAx43v3r/mmx-node/wiki/Getting-Started
+
+### _How do I upgrade to a newer testnet?_
+```
+cd into your ~/mmx-node/
+rm NETWORK
+./clean_all.sh (optional)
+./update.sh
+```
+Blockchain data are now stored in `testnetX` folder by default.
+
 ### _Okay I have synced up to the latest blockchain height and I still see high CPU usage and some GPU?_
-Please check that there are no background processes and you are not running the timelord.
+Please check that there are no background processes and you are not running the timelord. Also check that VDF verification is done with a GPU.
 
 ### _The timelord is taking a huge chunk of my CPU usage, how do I disable it?_
 You can disable it in GUI settings. (It's disabled by default now)
@@ -242,8 +252,9 @@ For Windows, put the file in `C:\Users\name\.mmx\config\local\`
 
 **Do not edit any files in `Program Files`**
 
-### _I tried to run one of the `mmx ....` commands and I'm getting `[Proxy] WARN: connect() failed with: 10061 (localhost:11331)` error. What's wrong?
+### _I tried to run one of the `mmx ....` commands and I'm getting `[Proxy] WARN: connect() failed with: 10061 (localhost:11331)` error. What's wrong?_
 Before running a `mmx ...` command in a new terminal, you need to `source ./activate.sh` inside the `mmx-node` directory first, and the node needs to be running (except for `mmx wallet create`).
+Alternatively, you can open terminal window from MMX-node folder/shortcut from the `Start Menu` with source pre-activated.
 
 ### _Where can I find a list of CLI commands for MMX node?_
 https://github.com/madMAx43v3r/mmx-node/wiki/CLI-Commands
@@ -293,13 +304,6 @@ You don't have to. But if you have fast internet connection and feel like helpin
 
 UPnP automatic port forwarding is now enabled by default, however it can disabled in GUI settings.
 
-### _How do I upgrade to a newer testnet?_
-```
-cd into your ~/mmx-node/
-rm NETWORK
-./clean_all.sh (optional)
-./update.sh
-```
 ### _My setup is a complicated mix of several computers, where I run a full node on one computer and a few remote harvesters. How do I set them up?_
 https://github.com/madMAx43v3r/mmx-node/wiki/Remote-Services
 
