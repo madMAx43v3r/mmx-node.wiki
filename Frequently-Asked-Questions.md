@@ -17,11 +17,11 @@ No, but starting from testnet8 (starting from block 25,000), we incentivize farm
 
 | Release | Date | Description |
 | :--- | :--- | :--- |
-| testnet8 | Oct 2022 | Finished. Incentivized testnet, height 25k-425k. <sup>[2]</sup> |
-| testnet9 | Dec 2022 | Finished. Incentivized testnet, height 25k-1220k. <sup>[2]</sup> |
-| testnet10 | Apr 2023 | Finished. Incentivized testnet, height 40k-3200k. <sup>[2]</sup> |
+| testnet8 | Oct 2022 | Finished. Incentivized testnet, height 25k-425k. |
+| testnet9 | Dec 2022 | Finished. Incentivized testnet, height 25k-1220k. |
+| testnet10 | Apr 2023 | Finished. Incentivized testnet, height 40k-3200k. |
 | testnet11 | May 2024 | Active. New plot format, compression resistant. |
-| testnet12 | June 2024 | Planned. Incentivized testnet, height 25k-tbd. <sup>[2]</sup> |
+| testnet12 | June 2024 | Planned. Incentivized testnet, height 25k-tbd. |
 
 
 ### _How many MMX coins do I get per block reward?_
@@ -84,7 +84,7 @@ To plot for testnet11 and later, you don't need to input -p [poolkey] as it has 
 
 A new plot format has been introduced for testnet11. Farmers who had plotted from testnet8/9/10 had to replot in order to participate in farming for testnet11. New farmer key is also required (66 characters instead of old 96 characters). Old wallet.dat will be reuseable, as well as the 24 seed mnemonic words.
 
-
+```
 Usage:
   mmx_cuda_plot [OPTION...]
 
@@ -115,6 +115,8 @@ Usage:
                        unlimited)
       --version        Print version
   -h, --help           Print help
+```
+
 
 In case of -n [count] != 1, you may press Ctrl-C for graceful termination after current plot is finished,
 or double press Ctrl-C to terminate immediately.
