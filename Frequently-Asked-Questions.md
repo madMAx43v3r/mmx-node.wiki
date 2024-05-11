@@ -259,6 +259,9 @@ VDF verification is done every 10 seconds and only for the latest block height. 
 https://github.com/madMAx43v3r/mmx-node/wiki/Installation
 https://github.com/madMAx43v3r/mmx-node/wiki/Getting-Started
 
+### _I started MMX-node in Windows but getting error message "Faulting module path: C:\Program Files\MMX Node\gui\cefsharp\libcef.dll" or something like that. What's wrong?_
+Are you sure you have read https://github.com/madMAx43v3r/mmx-node/wiki/Installation ? It says to update and install the latest Microsoft Visual C++ Redistributable.
+
 ### _How do I upgrade to a newer testnet?_
 ```
 cd into your ~/mmx-node/
