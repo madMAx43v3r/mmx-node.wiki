@@ -59,6 +59,7 @@ I'd say it depends on your goals, the netspace on mainnet and your space allocat
 https://docs.google.com/spreadsheets/d/1io9pQs4lQiGp3R0vszy9lF_cCNTmY32g5ECSlmFEjPE/
 
 
+
 ## Plotting
 
 ### _How do I get started? How do I make/create MMX plots?_
@@ -180,6 +181,7 @@ k32	240		_408_		_320.3_
 Yes, you can make NFT plots, but you cannot farm them yet. Any NFT plot created now, will not be valid for mainnet, because they will be on a different blockchain and therefore, different contract pool key.
 
 
+
 ## VDF Verifications
 
 ### _What is VDF and why do we need to verify it as a farmer?_
@@ -253,14 +255,16 @@ If you have more than 1 GPU, please select accordingly in file `/config/local/No
 VDF verification is done every 10 seconds and only for the latest block height. Syncing still uses the CPU.
 
 
+
 ## Node
 
 ### _How do I get started? Where do I download the client?_
 https://github.com/madMAx43v3r/mmx-node/wiki/Installation
+
 https://github.com/madMAx43v3r/mmx-node/wiki/Getting-Started
 
 ### _I started MMX-node in Windows but getting error message "Faulting module path: C:\Program Files\MMX Node\gui\cefsharp\libcef.dll" or something like that. What's wrong?_
-Are you sure you have read https://github.com/madMAx43v3r/mmx-node/wiki/Installation ? It says to update and install the latest Microsoft Visual C++ Redistributable.
+Are you sure you have read the installation wiki linked above? It says to update and install the latest Microsoft Visual C++ Redistributable.
 
 ### _How do I upgrade to a newer testnet?_
 ```
@@ -343,6 +347,7 @@ UPnP automatic port forwarding is now enabled by default, however it can disable
 https://github.com/madMAx43v3r/mmx-node/wiki/Remote-Services
 
 
+
 # Web GUI
 
 ### _How do I access the web GUI?_
@@ -364,6 +369,7 @@ For example, `192.168.1.123:11380/gui/`
 
 Option #2:
 https://github.com/madMAx43v3r/mmx-node/wiki/Remote-Services#remote-connections-over-public-networks
+
 
 
 # Wallet
@@ -404,6 +410,7 @@ If you have set your farming reward sent to a cold wallet, you need to check tha
 If you currently have that set to point to `null` address, it's going to send reward to your default/hot wallet.
 
 
+
 # Virtual Plots (VP)
 
 ### _What is a Virtual Plot and how does it work?_
@@ -419,6 +426,7 @@ The harvester will then report your virtual plots:
 
 ### _So I have deposited all my MMX into my VP contract. Can I shutdown my node and expect lots of MMX in a year?_
 No. VPs still need to be farmed like regular plots.
+
 
 
 # Timelord
