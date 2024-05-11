@@ -1,6 +1,4 @@
-## Dependencies
-
-### Windows
+## Windows
 
 You will need to install and update "Microsoft Visual C++ Redistributable for Visual Studio 2022" to the latest.
 
@@ -8,7 +6,9 @@ Scroll down to "Other tools and redistributables:" https://visualstudio.microsof
 
 Binaries and executables: https://github.com/stotiks/mmx-node/releases
 
-Note: OpenCL packages are optional, ie. `ocl-icd-opencl-dev`, etc.
+## Linux
+
+### Dependencies
 
 Ubuntu Linux:
 ```
@@ -27,12 +27,13 @@ Fedora Linux:
 yum install kernel-devel git cmake automake libtool curl gcc gcc-c++ miniupnpc-devel jemalloc-devel ocl-icd-devel zlib-ng-devel zstd clinfo screen
 ```
 
+Note: OpenCL packages are optional, ie. `ocl-icd-opencl-dev`, etc...
+
 OpenCL provides faster and more [efficient VDF verification](https://github.com/madMAx43v3r/mmx-node/wiki/Optimizations-for-VDF-Verification) using an integrated or dedicated GPU.
 
-A standard iGPU found in Intel CPUs with 192 shader cores is barely fast enough. Iris XE graphics found in 11th gen and newer iGPUs may be fast enough. For reference: 1165G7 with 96EU iGPU on a low power laptop can verify VDF in about 2 sec at 24 MH/s timelord speed. This will vary based on number of EUs and chip TDP limits.
+A standard iGPU found in Intel 1165G7 with 96EU iGPU on a low power laptop can verify VDF in about 4 sec at 48 MH/s timelord speed. For more info, please see: [What kind of GPU do I need for VDF verifications?](https://github.com/madMAx43v3r/mmx-node/wiki/Frequently-Asked-Questions#what-kind-of-gpu-do-i-need-for-verifying-the-vdf-whats-the-minimum-requiredrecommended-gpu-for-vdf-verifications)
 
-If you dont have a fast quad core CPU (>3 GHz) or higher core count CPU, it is required to have a GPU with OpenCL support.
-
+If you dont have a fast modern (>4 GHz) CPU, it is required to have a GPU with OpenCL support.
 
 Make sure to be in the `video` and or `render` group (depends on distribution) to be able to access a GPU:
 ```
@@ -40,7 +41,7 @@ sudo adduser $USER video
 sudo adduser $USER render
 ```
 
-## Building
+### Building
 
 ```
 git clone https://github.com/madMAx43v3r/mmx-node.git
