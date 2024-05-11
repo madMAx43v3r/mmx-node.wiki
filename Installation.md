@@ -1,6 +1,12 @@
 ## Dependencies
 
-Windows binaries and executables: https://github.com/stotiks/mmx-node/releases
+### Windows
+
+You will need to install and update "Microsoft Visual C++ Redistributable for Visual Studio 2022" to the latest. Scroll down to "Other tools and redistributables:"
+
+https://visualstudio.microsoft.com/downloads/
+
+Binaries and executables: https://github.com/stotiks/mmx-node/releases
 
 Note: OpenCL packages are optional, ie. `ocl-icd-opencl-dev`, etc.
 
