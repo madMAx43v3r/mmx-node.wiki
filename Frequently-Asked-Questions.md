@@ -1,53 +1,22 @@
 
 ### _When is mainnet launch?_
-Current latest estimate is H2 2024.
-
-### _What is MMX? What problem is MMX trying to solve/how is it solving any problems any differently than other blockchains?_
-MMX is (not) just another blockchain with a native token on it. Its code is written from scratch, using proven logic from Chia's Proof of Space and improved SHA256 VDF similar to Solana. It's designed to be secure, fast, high throughput and energy efficient. MMX is truly decentralized, such that any transaction that is included into the blockchain costs transaction fee. This economically prevents grinding attack to the network. In order to help stabilize its price, farmers are rewarded variably, depending on netspace plus transaction fees on that block. By controlling the coin supply, it helps to prevent inflation and deflation. The native token MMX is designed to be used as an everyday currency.
-
-### _How does the variable reward model work?_
-The (simplified) variable reward function is as follows:
-\
-`reward = max(difficulty * const_factor, min_reward) + TX fees`
-\
-Where `min_reward` and `const_factor` are fixed at launch. This means that when a farmer wins a block, the reward they receive will be the higher of the 2 values: the minimum block reward (0.5 MMX) or the calculated farmer reward based on total netspace, plus the transaction fees for that block. There is no limit on coins produced, and instead the value of the coin will depend on cost to farm as well as demand for the coin.
+Current latest estimate is Q4 2024.
 
 ### _Is there any pre-farm?_
-No, but starting from testnet8 (starting from block 25,000), we incentivize farmers who participate, contribute and report bugs. For every block won, the reward address is recorded and will be paid a fixed 0.25 MMX at the genesis block in mainnet. This also applies for testnet9 and subsequent testnets before mainnet launch.
-
-| Release | Date | Description |
-| :--- | :--- | :--- |
-| testnet8 | Oct 2022 | Finished. Incentivized testnet, height 25k-425k. |
-| testnet9 | Dec 2022 | Finished. Incentivized testnet, height 25k-1220k. |
-| testnet10 | Apr 2023 | Finished. Incentivized testnet, height 40k-3200k. |
-| testnet11 | May 2024 | Active. New plot format, compression resistant. |
-| testnet12 | June 2024 | Planned. Incentivized testnet, height 25k-tbd. |
-
+No, but starting from testnet8 (starting from block 25,000), we incentivize farmers who participate, contribute and report bugs. For every block won, the reward address is recorded and will be paid a fixed 0.5 MMX at the genesis block in mainnet. This also applies for testnet9 and subsequent testnets before mainnet launch.
 
 ### _How many MMX coins do I get per block reward?_
-It depends on average TX fee and the total netspace.
-
-```
-block reward = max(max(X, 0.5) - average_tx_fees, 0) + tx_fees
-```
-where X is the variable reward from netspace.
-```
-Netspace        Reward
-< 250 PB        0.50 MMX
-> 250 PB        2.00 MMX / EB
-```
-Note that if the block is won by a virtual plot, the farmer only gets transaction fees, no block reward.
+0.5 MMX + transaction fees
 
 ### _Is there any dev fees?_
-There is a project fee of 1% on transaction fees (not block reward). This is used to fund continued development of MMX.
+There is a project fee of 1% on transaction fees (not block reward).
 
-### _What kind of computer do I need to run MMX operations?_
-To make MMX plots, you need a computer with many fast cores/threads and high disk I/O. Some users use NVME SSDs to plot, some advanced users have even plotted all in RAM. (See below)
-
-To farm plotted MMX plots, you only need a computer with 4GB RAM and a decently fast CPU, like a dual-core Pentium or even Celeron. Most CPUs from 2015+ can run MMX node. In a local area network, you can run multiple harvester machines connected to one node.
+### _What kind of computer do I need to run a MMX Node?_
+You either need a low end GPU like a GTX 1650, or a modern high-core count CPU with SHA-NI support. This is needed to verify VDFs in MMX.
+RAM at least 4 GiB, and preferably an SSD to store the blockchain DB.
 
 ### _Can I use Chia/Chives plots to farm MMX?_
-No. Like Chives, MMX is using unique plots to differentiate itself from Chia. If the value of the coin rises, additional netspace will be plotted, which will increase the production of new coins, which will re-balance the coin value in a feedback loop.
+No, MMX has it's own plot format that is compression resistant.
 
 ### _I don't have a lot of free space that I can allocate for MMX plots. Is it worth to farm MMX if I only have xxx TB?_
 I'd say it depends on your goals, the netspace on mainnet and your space allocation. But if you want to estimate your time to win MMX per day, you can use this calculator:
