@@ -326,16 +326,16 @@ For Linux, it's usually located at `~/mmx-node/PASSWD` (cat or nano into the fil
 Delete `config/local/passwd` file, run `./activate.sh` again and restart your node.
 
 ### _I've got some remote farmer/harvester setup all in a LAN. How do I access web GUI to my main node?_
-Edit the `HttpServer.json` file in your `config/local/` folder (if not already there) and put `{"host": "0.0.0.0"}` in it.
+Edit `config/local/HttpServer.json` to set `host` as follows: `{"host": "0.0.0.0"}` (Node restart needed to apply)
 
-Then entering `[MMX-node-IP]:11380/gui/` in the URL bar of your browser should work.
+Then entering `[MMX-Node-IP]:11380/gui/` in the URL bar of your browser should work.
 
-For example, `192.168.1.123:11380/gui/`
+For example: `192.168.1.123:11380/gui/`
+
+Note: Only use this option if your local network is secure and no devices can sniff traffic and capture your password.
 
 Option #2:
 https://github.com/madMAx43v3r/mmx-node/wiki/Remote-Services#remote-connections-over-public-networks
-
-
 
 # Wallet
 
