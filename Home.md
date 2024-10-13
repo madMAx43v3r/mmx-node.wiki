@@ -1,14 +1,33 @@
-MMX is a blockchain written from scratch using proven logic from Chia's Proof of Space and SHA256 VDF similar to Solana.
+A blockchain written from scratch, doing most things differently.
 
-Main features are:
-- High performance code (1000 transactions per second or more)
-- Custom high-level VM for smart contracts (similar to JavaScript)
-- Variable supply (block reward scales with netspace, but also capped by TX fees)
-- Consistent block times (created every 10 seconds)
-- Native token and NFT support (atomic swaps with standard transactions)
-- Smart contract offers for on-chain trading
-- Energy efficient Proof of Space (same as Chia)
-- Standard ECDSA signatures for seamless integration (same as Bitcoin)
+A blockchain written from scratch, doing most things differently.
+
+Design
+- Variable token supply governed by consensus (1 block = 1 vote)
+- High throughput L1 with consistent block interval (500 TPS, 10 sec)
+- Novel Smart Contract VM for ease of development and high performance
+- Energy efficient Proof of Space, with optional Proof of Stake (limited to Tx fees)
+- Block reward is adjusted to stabilize price, a key property of any currency
+- Minimum transaction fee to allow large block size without spam
+- Limited external library usage to keep codebase clean and secure
+- No pre-mine, no ICO, no investors
+- Account based model
+
+Elements
+- High performance C++ code (can handle over 1000 TPS easily)
+  - Transactions are executed in parallel when possible
+- Custom high-level VM for Smart Contracts
+  - Native support for variants, arrays, maps, and objects
+  - Unified memory with automatic persistence and state updates
+  - A restricted subset of JavaScript is compiled into bytecode
+  - Average of two machine instructions per line of code
+- Native token support (no "approvals" needed, NFT = 1 mojo)
+- Smart contract offer based trading (fixed price, OTC)
+- Liquidity pool swap based trading (AMM, multi-fee tiers, similar to Uniswap v3)
+- ECDSA signatures for seamless integration (same as Bitcoin)
+- Custom blockchain database engine (much faster than RocksDB or LevelDB overall)
+- Adaptive SHA256 VDF to govern block interval
+- Feature rich Node with built-in Block Explorer, Wallet, Market, Swap, RPC, etc
 
 MMX is designed to be a blockchain that can be used as an actual currency.
 
@@ -16,7 +35,7 @@ Variable supply will stabilize the price, one of the key properties of any curre
 
 Thanks to an efficient implementation, it will provide low transaction fees, even at high throughput.
 
-Currently _testnet11_ is running. Coins farmed on testnet are _not worth anything_, now or in the future.
+Currently _testnet12_ is running. Coins farmed on testnet are _not worth anything_, now or in the future.
 
 See `#mmx-news` and `#mmx-general` on discord: https://discord.gg/BswFhNkMzY
 
