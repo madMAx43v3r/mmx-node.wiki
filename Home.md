@@ -1,7 +1,5 @@
 A blockchain written from scratch, doing most things differently.
 
-A blockchain written from scratch, doing most things differently.
-
 Design
 - Variable token supply governed by consensus (1 block = 1 vote)
 - High throughput L1 with consistent block interval (500 TPS, 10 sec)
