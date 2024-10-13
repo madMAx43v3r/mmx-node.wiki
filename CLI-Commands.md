@@ -221,3 +221,35 @@ Example: `mmx wallet plotnft unlock -x mmx1wknv8xxvzjafrswsrwr3l85y6d8nms2dz22dg
 
 ### Switch Pool
 First leave the current pool, wait 256 blocks for the plot NFT to unlock, then join the new pool as shown above.
+
+### Show Info
+To see pool account: `mmx pool info`
+
+To see partials info: `mmx farm info`
+
+Example:
+```
+$ mmx pool info
+Pool [http://localhost:8080]
+  Balance: 1.5 MMX
+  Total Paid: 123.456 MMX
+  Difficulty: 1
+  Pool Share: 33 %
+  Partial Rate: 33.5417 per hour
+  Blocks Found: 42
+  Estimated Space: 13.3789 TB
+```
+
+```
+$ mmx farm info
+...
+Plot NFT [mmx1wknv8xxvzjafrswsrwr3l85y6d8nms2dz22dgxl2qpcyjp64amtsjqjna5]
+  Name: test1
+  Server URL: http://localhost:8080
+  Target Address: mmx1uj2dth7r9tcn3vas42f0hzz74dkz8ygv59mpx44n7px7j7yhvv4sfmkf0d
+  Plot Count: 100
+  Points: 309 OK / 0 FAIL
+  Difficulty: 1
+  Avg. Response: 0.515676 sec
+  Last Partial: 2024-10-13 23:25:44
+```
