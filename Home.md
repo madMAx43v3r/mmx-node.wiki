@@ -33,7 +33,7 @@ Variable supply will stabilize the price, one of the key properties of any curre
 
 Thanks to an efficient implementation, it will provide low transaction fees, even at high throughput.
 
-Currently _testnet12_ is running. Coins farmed on testnet are _not worth anything_, now or in the future.
+Mainnet has started on 17th Jan 2025.
 
 See `#mmx-news` and `#mmx-general` on discord: https://discord.gg/BswFhNkMzY
 
