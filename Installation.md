@@ -13,13 +13,15 @@ Windows executables: https://github.com/madMAx43v3r/mmx-node/releases
 Ubuntu Linux:
 ```
 sudo apt update
-sudo apt install git cmake build-essential automake libtool pkg-config curl libminiupnpc-dev libjemalloc-dev libzstd-dev zlib1g-dev ocl-icd-opencl-dev qtwebengine5-dev clinfo screen
+sudo apt install git cmake build-essential automake libtool pkg-config curl libminiupnpc-dev libjemalloc-dev libzstd-dev zlib1g-dev ocl-icd-opencl-dev clinfo screen
+sudo apt install qtwebengine5-dev  # for native GUI
 ```
 
 Arch Linux:
 ```
 sudo pacman -Syu
-sudo pacman -S base-devel git cmake curl miniupnpc jemalloc zstd zlib opencl-headers ocl-icd qt5-webengine clinfo screen
+sudo pacman -S base-devel git cmake curl miniupnpc jemalloc zstd zlib opencl-headers ocl-icd clinfo screen
+sudo pacman -S qt5-webengine  # for native GUI
 ```
 
 Fedora Linux:
