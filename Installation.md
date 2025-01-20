@@ -13,7 +13,7 @@ Windows executables: https://github.com/madMAx43v3r/mmx-node/releases
 Ubuntu Linux:
 ```
 sudo apt update
-sudo apt install git cmake build-essential automake libtool pkg-config curl libminiupnpc-dev libjemalloc-dev libzstd-dev zlib1g-dev ocl-icd-opencl-dev clinfo screen
+sudo apt install git cmake build-essential automake libtool pkg-config curl libminiupnpc-dev libjemalloc-dev libzstd-dev zlib1g-dev ocl-icd-opencl-dev qtwebengine5-dev clinfo screen
 ```
 
 Arch Linux:
