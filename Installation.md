@@ -19,7 +19,7 @@ sudo apt install git cmake build-essential automake libtool pkg-config curl libm
 Arch Linux:
 ```
 sudo pacman -Syu
-sudo pacman -S base-devel git cmake curl miniupnpc jemalloc zstd zlib opencl-headers ocl-icd clinfo screen
+sudo pacman -S base-devel git cmake curl miniupnpc jemalloc zstd zlib opencl-headers ocl-icd qt5-webengine clinfo screen
 ```
 
 Fedora Linux:
