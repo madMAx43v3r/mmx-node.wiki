@@ -2,7 +2,9 @@
 
 These steps are provided for farming on many machines on a single local area network, or even over a wide area network.
 
-Starting from v1.1.1 (approximately January 22nd, 2025), access for remote services (such as remote harvester) needs to be enabled explicitly now (it's disabled by default). Enable "Allow remote service access (for remote harvesters)" from the GUI > Settings or via CLI: `echo true > config/local/allow_remote`
+Starting from v1.1.1 (approximately January 22nd, 2025), access for remote services (such as remote harvester) needs to be enabled explicitly now (it's disabled by default).
+
+Enable "Allow remote service access (for remote harvesters)" from the GUI > Settings or via CLI: `echo true > config/local/allow_remote`
 
 Don't forget to save and restart node. When enabled, ports 11330 and 11333 can be accessed as before. Otherwise, they only allow connections from localhost.
 
