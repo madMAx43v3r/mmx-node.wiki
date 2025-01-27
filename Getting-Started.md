@@ -1,14 +1,16 @@
-## WebGUI
+## GUI
+The native GUI can be opened by searching for `MMX Node`.
 
+In case of compiling from source:
+```
+./run_node.sh --gui
+./run_wallet.sh --gui
+```
 The WebGUI is available at: http://localhost:11380/gui/
 
 See `$MMX_HOME/PASSWD` or `mmx-node/PASSWD` for the login password, it is auto generated at compile time.
 
-In case of a binary package install, the password will be in `~/.mmx/PASSWD`.
-
-By default, the GUI is only available on localhost.
-
-Note: The native GUI does not require a password to login. It can be opened by searching for `MMX Node`.
+In case of a binary package install, the password will be in `~/.mmx/PASSWD`. By default, the GUI is only available on localhost.
 
 ## CLI Setup
 
