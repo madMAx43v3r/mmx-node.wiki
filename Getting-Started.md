@@ -14,6 +14,13 @@ The file name argument is optional. By default it is `wallet.dat`, which will be
 
 Additional wallets need to be added to `key_files` array in `config/local/Wallet.json`.
 
+To use a passphrase, specify `--with-passphrase` without the actual passphrase:
+```
+$ mmx wallet create --with-passphrase
+Passphrase: <type here>
+```
+It will be queried interactively, to avoid it being stored in terminal history.
+
 To create a wallet with a known seed hash:
 ```
 mmx wallet create <seed_hash> [-f filename] [--with-passphrase]
