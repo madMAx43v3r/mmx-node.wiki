@@ -1,8 +1,24 @@
-First enter the CLI environment:
+## WebGUI
+
+The WebGUI is available at: http://localhost:11380/gui/
+
+See `$MMX_HOME/PASSWD` or `mmx-node/PASSWD` for the login password, it is auto generated at compile time.
+
+In case of a binary package install, the password will be in `~/.mmx/PASSWD`.
+
+By default, the GUI is only available on localhost.
+
+Note: The native GUI does not require a password to login. It can be opened by searching for `MMX Node`.
+
+## CLI Setup
+
+When compiled from source:
 ```
 cd mmx-node
 source ./activate.sh
 ```
+With a binary package install, just open a new terminal. On Windows search for `MMX CMD`.
+
 Note: A new wallet can also be created in the GUI.
 
 ## Creating a Wallet (offline)
@@ -200,12 +216,3 @@ rm NETWORK
 ./run_node.sh
 ```
 Blockchain data are now stored in `testnetX` folder by default.
-
-
-## Access WebGUI
-
-To access WebGUI, go to: http://localhost:11380/gui/
-
-Check $MMX_HOME/PASSWD for the login password, it's automatically generated at first launch.
-
-Only available on localhost, because of _full access_ to your wallet.
