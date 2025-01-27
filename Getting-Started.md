@@ -21,14 +21,14 @@ Passphrase: <type here>
 ```
 It will be queried interactively, to avoid it being stored in terminal history.
 
-To create a wallet with a known seed hash:
-```
-mmx wallet create <seed_hash> [-f filename] [--with-passphrase]
-```
-
 To create a wallet with a known mnemonic seed:
 ```
 mmx wallet create --mnemonic word1 word2 ... [-f filename] [--with-passphrase]
+```
+
+To create a wallet with a known seed hash (legacy):
+```
+mmx wallet create <seed_hash> [-f filename] [--with-passphrase]
 ```
 
 To get the mnemonic seed from a wallet (with Node / Wallet already running):
