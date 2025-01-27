@@ -1,4 +1,4 @@
-To continue enter the CLI environment:
+First enter the CLI environment:
 ```
 cd mmx-node
 source ./activate.sh
@@ -7,21 +7,21 @@ source ./activate.sh
 ## Creating a Wallet
 
 ```
-mmx wallet create [-f filename]
+mmx wallet create [-f filename] [--with-passphrase]
 ```
 
-The file name argument is optional, by default it is `wallet.dat`, which is already included in the default configuration.
+The file name argument is optional. By default it is `wallet.dat`, which will be loaded automatically.
 
-To use more wallets add the paths to `key_files` array in `config/local/Wallet.json`.
+Additional wallets need to be added to `key_files` array in `config/local/Wallet.json`.
 
 To create a wallet with a known seed hash:
 ```
-mmx wallet create <seed_hash> [-f filename]
+mmx wallet create <seed_hash> [-f filename] [--with-passphrase]
 ```
 
 To create a wallet with a known mnemonic seed:
 ```
-mmx wallet create --mnemonic word1 word2 ... [-f filename]
+mmx wallet create --mnemonic word1 word2 ... [-f filename] [--with-passphrase]
 ```
 
 To get the mnemonic seed from a wallet (with Node / Wallet already running):
