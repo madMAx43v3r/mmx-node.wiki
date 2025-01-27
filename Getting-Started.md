@@ -3,8 +3,9 @@ First enter the CLI environment:
 cd mmx-node
 source ./activate.sh
 ```
+Note: A new wallet can also be created in the GUI.
 
-## Creating a Wallet
+## Creating a Wallet (offline)
 
 ```
 mmx wallet create [-f filename] [--with-passphrase]
@@ -38,7 +39,16 @@ mmx wallet get seed [-j index]
 
 Note: A Node / Wallet restart is needed to pick up a new wallet.
 
-Note: Alternatively you can create a wallet in the GUI now: http://localhost:11380/gui/#/wallet/create
+## Creating a Wallet (online)
+
+With a running Node / Wallet:
+```
+mmx wallet new [name] [--with-passphrase] [-N <num_addresses>]
+```
+All parameters are optional. The new wallet can be seen with `mmx wallet accounts` (last entry).
+
+To use a passphrase, specify `--with-passphrase` without the actual passphrase. It will be queried interactively, to avoid it being stored in terminal history.
+
 
 ## Configuration
 Note: Capitalization of configuration files matters. \
