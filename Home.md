@@ -4,7 +4,7 @@ Design
 - Variable token supply governed by consensus (1 block = 1 vote)
 - High throughput L1 with consistent block interval (500 TPS, 10 sec)
 - Novel Smart Contract VM for ease of development and high performance
-- Energy efficient Proof of Space, with optional Proof of Stake (limited to Tx fees)
+- Energy efficient Proof of Space
 - Block reward is adjusted to stabilize price, a key property of any currency
 - Minimum transaction fee to allow large block size without spam
 - Limited external library usage to keep codebase clean and secure
@@ -33,15 +33,6 @@ Variable supply will stabilize the price, one of the key properties of any curre
 
 Thanks to an efficient implementation, it will provide low transaction fees, even at high throughput.
 
-Mainnet has started on 17th Jan 2025.
+Mainnet started on 17th Jan 2025.
 
 See `#mmx-news` and `#mmx-general` on discord: https://discord.gg/BswFhNkMzY
-
-
-## Access WebGUI
-
-To access WebGUI, go to: http://localhost:11380/gui/
-
-Check $MMX_HOME/PASSWD for the login password, it's automatically generated at first launch.
-
-Only available on localhost, because of _full access_ to your wallet.
