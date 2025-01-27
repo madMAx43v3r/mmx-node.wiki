@@ -123,7 +123,9 @@ To execute a smart contract function: `mmx wallet exec <function> <args>`
 ```
 	-x <contract>
 ```
-To create a new wallet: `mmx wallet create -f [file_name]`
+To create a new wallet (offline): `mmx wallet create -f [file_name] [--with-passphrase]`
+
+To create a new wallet (online): `mmx wallet new [name] [--with-passphrase]`
 
 To restore a wallet from a seed hash: `mmx wallet create [seed hash]`
 
